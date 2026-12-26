@@ -1,0 +1,48 @@
+# GTB v1.2 Beta — laptop testing
+
+Target: Acer Aspire A315-58, Intel Iris Xe, 8 GB RAM, Chrome/Edge desktop.
+High graphics starts by default; 30 FPS cap and adaptive resolution are enabled. Start with the default, then try Medium, Low or Potato if needed. The FPS counter is measured in the real browser.
+
+## Test before sharing publicly
+- Open index.html after extracting the entire ZIP. Confirm the 3D scene and menu appear without errors.
+- Start a new game and check the garage, credits, player movement, mouse and arrow camera, V view modes.
+- Drive all supported vehicle types; test F enter/exit, braking, collision, fuel/charge, repair and tow.
+- Walk near a pedestrian and check the greeting. Try G talk and B at a stall, using earned game cash.
+- In this fictional game, check pedestrian falls/recovery and car crash conversations. Verify that both the NPC and player speak and that distant dialogue stops.
+- Check police witness versus no witness, pursuit, and the in-game challan/kharcha-paani choices.
+- Complete missions, save/export, reload/import, check restored player/vehicle/mission.
+- Explore bazaar, station, village, freeway, rainfall and nighttime.
+- Test five minutes at High; note FPS in busy streets, camera response and visual glitches. Repeat in Low if necessary.
+- On browsers without an installed Hindi speech voice, subtitles still work; test audio on the target computer.
+- Check Chrome DevTools Console for errors.
+
+## Hosting
+The same static files can be deployed on Netlify or Vercel. Use the root containing index.html; no install or build command is needed. The netlify.toml and vercel.json are optional static settings. No cloud AI API, database, account or paid asset is required. Free hosting is subject to provider limits.
+
+## Verification so far
+JavaScript syntax, ZIP integrity and simulated game logic (using mock rendering/audio interfaces) have been checked; real WebGL visuals, sound output, input feel, and GPU performance have not been validated. This is a beta, not a finished or benchmarked release.
+
+- Visit the railway tuk-tuk adda (teal minimap square). Observe named queue calls, boarding, departing, dropoff, and return. Try E in a tuk-tuk near the adda with no active job; carry passengers to a marked in-world route stop.
+- Test a car or tuk-tuk hitting an NPC bike, and check the tipped bike, rider reaction and recovery. Listen for merchandise-specific stall calls, rather than generic market chatter.
+
+- Take an NPC vehicle outside police sight, stop nearby, and observe the owner reclaim the vehicle. Repeat and drive away to see them give up.
+- Walk into an NPC, listen to the exchange, and try J at close range (arcade scuffle). Verify that health falls on NPC hits and the player can walk away.
+- When a nearby driver asks directions, use 1 to answer or 2 to decline. Confirm the vehicle moves on.
+- Compare High with Low: sky and material detail, street facades, character geometry and FPS. The normal-light shader falls back if the required WebGL extension is unavailable.
+
+## v1.3 checks
+- Node syntax checks; simulated start and render loop; two independent mocked Audio objects simultaneously active with both caption rows; correct Salaam player reply.
+- All six shader stages compiled on a real Mesa OpenGL ES 2 EGL context. This verifies shader compilation but not full browser visual output or Iris Xe FPS.
+- At the bazaar or tuk-tuk adda, wait for multiple nearby callers and captions. Check that pause and mute stop the secondary clips. Listen for the native browser Hindi voice in the primary dialogue where installed; secondary voices are synthetic placeholders.
+- Compare High/Medium asphalt, concrete and windows against Low; check that the new garage canopy and sidewalks are passable.
+
+## v1.4 checks
+- Mock speech engine: next foreground line queued, previous line completed via onend, no cancel when the next line starts; two independent recorded audio channels and separate captions. All 22 recorded Ogg assets encoded successfully from the two Hindi takes; timing/silence and decoding verified, word-level listening not independently confirmed.
+- Red/green junction speed target, rare signal-ignore flag, zero following speed for an overlapping stopped leader, overlap reverse recovery checked. A simulated 13.86-second town update run moved 26 of 32 AI vehicles by >2 units in one randomized run. Not a guarantee of every traffic situation.
+- All six shaders compiled on real Mesa GLES2; offscreen render of captured world and vehicles inspected, and world position precision fixed visible horizontal artifacts. Full browser render, controls, sound and Intel Iris Xe FPS remain to be tested in Chrome/Edge.
+- Drive through different intersections and check red/amber/green phases, traffic queue and occasional violations. Try reversing away after collision.
+
+## v1.5 checks
+- Simulated Senthal route and job exist, sixth shuttle reached Senthal in isolated traffic test; taxi route calls from recorded bank, distance attenuation and out-of-range stop validated for audio mock and foreground speech mock. New four Hindi recordings encoded from generated source; timing and silence checked, audible pronunciation not independently confirmed.
+- Full health/stamina, no wanted level, no mission title and on-foot vehicle status correctly hidden; damaged health/stamina revealed. HTML ID uniqueness and required local asset references checked. Live browser HUD layout remains untested here.
+- Six shaders compiled on real Mesa GLES2, captured scene with generated shadow mask rendered offscreen; no GL error. This does not benchmark Iris Xe or verify browser rendering/audio.
