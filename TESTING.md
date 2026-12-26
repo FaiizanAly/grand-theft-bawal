@@ -1,4 +1,4 @@
-# GTB v1.6 Beta — desktop and mobile testing
+# GTB v1.7 Beta — desktop and mobile testing
 
 Target: Acer Aspire A315-58, Intel Iris Xe, 8 GB RAM, Chrome/Edge desktop.
 High graphics starts by default; 30 FPS cap and adaptive resolution are enabled. Start with the default, then try Medium, Low or Potato if needed. The FPS counter is measured in the real browser.
@@ -52,3 +52,9 @@ JavaScript syntax, ZIP integrity and simulated game logic (using mock rendering/
 - Drive the central highway into the outer ring roads, visit the business district, check the signal lights, moving traffic and minimap bounds.
 - Check phone Low default and laptop High default (unless previously saved settings override). Measure real FPS and temperature on each target device.
 - Simulated mobile input/orientation and desktop logic plus Mesa GLES2 shader checks were performed; actual phone and Iris Xe browser FPS are unverified.
+
+## v1.7 checks
+- Start at Faizan Enterprises. Press E near the job marker, follow the yellow route, collect and deliver using the required vehicle. Confirm cash increases; buy a scooter (B near showroom), reload and confirm ownership persists.
+- Walk/drive through diagonal main road and local alleys, station, named shops, fair and old Bawal Nagar connector. Check road collisions, signs, town traffic signals and fare conversations.
+- Mobile portrait → landscape; HD selected by default, test graphics settings and volume in game, concurrent audio from different positions, audio after backgrounding and resuming, actual FPS/heat. Native Hindi speech is dependent on device voice availability.
+- JavaScript syntax, archive integrity, simulated DOM/game logic checks. Real-device rendering and audio verification remain pending.

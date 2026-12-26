@@ -1,11 +1,11 @@
-# Grand Theft Bawal (GTB) — v1.6 Beta
+# Grand Theft Bawal (GTB) — v1.7 Beta
 By Faizan Ali. Created with ❤️ in India by Faizan Ali.
 
 A standalone, original Indian-town 3D browser prototype. No external dependencies, downloads, paid assets, music, APIs, or backend. All 3D shapes and texture assets are original procedural artwork. Bundled street voice clips are original Hindi recordings generated for two fictional speakers. The main Hindi dialogue uses browser speech synthesis.
 
 ## Play
 Open index.html in Chrome/Edge on a computer with WebGL enabled, or visit the hosted URL in a mobile browser and rotate to landscape.
-Desktop starts in High; select Low or Potato for weaker hardware. Mobile starts in Low for performance. Click the world for mouse camera control (or use left/right arrow keys).
+Desktop starts in High; select Low or Potato for weaker hardware. Mobile starts in HD with adaptive resolution; Low/Potato are available. Click the world for mouse camera control (or use left/right arrow keys).
 WASD = walk/drive, Shift = run, Space = jump/brake, F = enter/exit nearby vehicle, E = interact with yellow job marker, G = talk to nearby NPC, B = open nearby snack shop, C = change outfit at home garage, Q = refill/charge, R = repair at a service point, T = emergency tow when stranded, H = horn, Esc = pause.
 Main Hindi dialogue requires an installed Hindi browser speech voice; subtitles always work. Nearby recorded Hindi calls play independently even when an installed Hindi browser speech voice is unavailable. Main browser speech is queued without canceling the previous line.
 
@@ -102,3 +102,12 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Enlarged original fictional world from 340 × 340 to 500 × 500 world units (2.16 times the area). New outer ring road, commercial districts, 44 high-rise buildings, detailed glass/stone storefronts, sidewalks, palms, streetlights, curb markings and 17 traffic-signal junctions. Expanded minimap and connected traffic routes.
 - Reduced texture noise, stronger glass reflections and facade detail. Static geometry in spatial chunks, nearby rendering, mobile Low/30 FPS default and capped render resolution. Graphics remain stylized low-poly; actual frame rate varies by device.
 - No extra services or paid dependencies. Native-device browser performance and touch/audio behavior need real-device testing.
+
+## v1.7 — Senthal expansion
+- Original stylized game district based on the general shape visible in the supplied Google Maps reference: an angled through road, branching narrower alleys and mixed-width local roads. The new district is connected to the existing city via the north highway. Its distances, geometry and locations are fictionalized and compressed, not a survey or a literal copy of Google Maps. No map tiles or runtime Maps API are bundled.
+- 34 graph nodes, 49 connected road segments, 22 named neighborhood/landmark entries, 5 additional timed signal junctions, new market stores, station, dealership, Babu Bhai Market, small fairground and decorative religious and cemetery landmarks. New game starts outside the dealership; previous saves are accepted. Map dimensions now approximately 500 × 700 world units.
+- New AI-driven town traffic and 3 local tuk-tuk services, boarding/unloading, fare counters and occasional negotiated fares. Locals can ask for landmark, showroom, or repair directions, and the minimap highlights a route for the current job. Some dialogues use fictional directional guidance, not real directions.
+- Repeatable paid jobs with randomized assignment, additional mission variants, showroom purchasing and saved ownership; food, clothes, refueling, service and fictional police fees use in-game currency. No real transactions.
+- 32 new recorded Hindi lines added to the previous 26, for 58 MP3 clips; many more scripted lines use installed Hindi browser speech synthesis (otherwise subtitles). Six independent positional recording channels plus foreground dialogue using Web Audio with a compressor and pre-decoding. MP3 replaces earlier Ogg clips for mobile compatibility. Native-device TTS availability remains browser dependent; actual Hindi pronunciation and playback on a phone require testing.
+- HD mobile default, device pixel ratio-aware resolution with adaptive scaling, sharper sign textures/mipmaps, nearby rendering limits. New town layout is seeded. Actual phone and Iris Xe frame rate are not measured.
+- Original map reference: https://maps.app.goo.gl/VmjNiPA5UUPXpzuy5 (observed general town shape). The fictional game is not affiliated with Google Maps, GTA, or real public institutions.
