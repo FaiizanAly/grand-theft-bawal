@@ -92,3 +92,16 @@ body.mobileGame .menuhint{right:15px;bottom:14px;font-size:9px}
 body.mobileGame .stopPanel{max-height:92dvh;overflow:auto;touch-action:pan-y;padding:13px 18px}body.mobileGame .stopPanel h2{font-size:23px;margin:6px 0}body.mobileGame .stopPanel p{font-size:14px;margin:6px 0 8px}
 body.mobileGame #shopItems button,body.mobileGame #closeShop,body.mobileGame .stopOptions button{padding:8px}
 @media(max-height:350px) and (orientation:landscape){.touchButton{height:38px;min-width:44px;font-size:10px}.touchButton.pedal{height:49px}.touchButton.mini{height:31px}.touchButton.accelerate{min-width:50px}#touchExtras{bottom:100px}body.mobileGame .hudCluster #map{width:52px;height:52px;flex-basis:52px}body.mobileGame .hudMapRow{min-height:52px}}
+
+/* Clickable local map and larger, zoomable world map. */
+.hudCluster #map{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.hudCluster #map:focus-visible{outline:2px solid #f3c665;outline-offset:3px}
+#mapDialog{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:8px;background:#14211e;color:#eef3e8}
+.mapTop,.mapBottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.mapTop h2{font-size:20px;line-height:1.2;margin:0 0 3px}.mapTop #mapLocation{font-size:11px;color:#b8d1c0}
+#worldMap{display:block;width:100%;flex:1;min-height:0;min-width:0;background:#26382d;border:1px solid #798e7b;border-radius:8px;touch-action:none;cursor:grab}
+#worldMap:active{cursor:grabbing}
+.mapActions{display:flex;align-items:center;gap:5px}.mapActions button,#mapClose{padding:8px 13px;border-radius:7px;border:1px solid #637b6b;background:#293d32;font-size:12px;font-weight:600;color:#f5f3e4;touch-action:manipulation}
+#mapPlus,#mapMinus,#mapClose{min-width:36px;font-size:18px;line-height:1}
+.mapLegend{display:flex;align-items:center;gap:6px;font-size:11px;color:#c8d9cc;white-space:nowrap}.mapLegend i{display:inline-block;height:9px;width:9px;border-radius:50%}.mapPlayer{background:#faf5e4}.mapJob{background:#ffc84d}.mapPlace{background:#8be1c7}
+@media(max-height:400px){#mapDialog{gap:5px;padding:6px 10px}.mapTop h2{font-size:15px;margin:0}.mapTop #mapLocation{font-size:9px}.mapActions button,#mapClose{padding:5px 8px}.mapLegend{font-size:9px;gap:4px}}

@@ -1,4 +1,4 @@
-# Grand Theft Bawal (GTB) — v1.7 Beta
+# Grand Theft Bawal (GTB) — v1.8 Beta
 By Faizan Ali. Created with ❤️ in India by Faizan Ali.
 
 A standalone, original Indian-town 3D browser prototype. No external dependencies, downloads, paid assets, music, APIs, or backend. All 3D shapes and texture assets are original procedural artwork. Bundled street voice clips are original Hindi recordings generated for two fictional speakers. The main Hindi dialogue uses browser speech synthesis.
@@ -102,6 +102,16 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Enlarged original fictional world from 340 × 340 to 500 × 500 world units (2.16 times the area). New outer ring road, commercial districts, 44 high-rise buildings, detailed glass/stone storefronts, sidewalks, palms, streetlights, curb markings and 17 traffic-signal junctions. Expanded minimap and connected traffic routes.
 - Reduced texture noise, stronger glass reflections and facade detail. Static geometry in spatial chunks, nearby rendering, mobile Low/30 FPS default and capped render resolution. Graphics remain stylized low-poly; actual frame rate varies by device.
 - No extra services or paid dependencies. Native-device browser performance and touch/audio behavior need real-device testing.
+
+## v1.8 — Senthal retro visuals, voices & camera
+
+- Original deterministic 1024 × 512 material atlas: patched asphalt, cracked damp plaster, concrete, grass, weathered shutters, bricks, glass and general surfaces. Mipmapping and up to 4× anisotropic filtering when supported; fallback for older WebGL devices.
+- Warm afternoon/sunset lighting, directional sun, horizon-matched distance fog, ground-contact grime and restrained grading. New games start at 16:24; restored progress keeps its saved time.
+- Existing low-poly meshes refined with cached vehicle trims and clothing seams; brighter night-time vehicle lamps in a separate emissive pass. Collision bounds, vehicle motion and game economy are unchanged.
+- 24 additional recorded Hindi player-reply clips (82 bundled clips total); staggered ambient voices, no crowd starting during the player's response, spatial fade, conversational direction clips. Some unmatched NPC dialogue remains dependent on browser Hindi speech support.
+- Click/tap minimap or press P for full map; zoom with buttons/wheel/pinch, pan, recenter and show overview. Minimap tracks the player. Mouse or touch camera supports vertical orbit. Signs read from both faces.
+- HD remains default on desktop and mobile; Low/Potato skip the heavy material calculations. No external asset downloads or runtime dependencies.
+- Full standalone folder; optionally regenerate the deterministic atlas with `python tools/generate_materials.py` (Pillow and NumPy only for asset authoring, not needed to play).
 
 ## v1.7 — Senthal expansion
 - Original stylized game district based on the general shape visible in the supplied Google Maps reference: an angled through road, branching narrower alleys and mixed-width local roads. The new district is connected to the existing city via the north highway. Its distances, geometry and locations are fictionalized and compressed, not a survey or a literal copy of Google Maps. No map tiles or runtime Maps API are bundled.

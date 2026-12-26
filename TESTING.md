@@ -58,3 +58,12 @@ JavaScript syntax, ZIP integrity and simulated game logic (using mock rendering/
 - Walk/drive through diagonal main road and local alleys, station, named shops, fair and old Bawal Nagar connector. Check road collisions, signs, town traffic signals and fare conversations.
 - Mobile portrait → landscape; HD selected by default, test graphics settings and volume in game, concurrent audio from different positions, audio after backgrounding and resuming, actual FPS/heat. Native Hindi speech is dependent on device voice availability.
 - JavaScript syntax, archive integrity, simulated DOM/game logic checks. Real-device rendering and audio verification remain pending.
+
+## v1.8 checks
+
+- JavaScript syntax: game.js and both bundled asset scripts passed Node syntax checks.
+- Actual Mesa EGL OpenGL ES 2 shader compile/link: material, sky, sign programs passed.
+- Mocked desktop and mobile WebGL/DOM: initialization, frames, save roundtrip, Hindi player audio selection and two-part direction sequencing, voice stagger, map open/zoom/overview/recenter, vertical camera drag, six vehicle model types, human mesh and night lamps passed.
+- Actual browser rendering, sound playback quality and device performance still need manual testing on a phone and Iris Xe. Tests use mocked DOM/audio and real driver shader compilation, not a device benchmark.
+
+Manual regression: start a new game or load an existing save; open map, zoom and pan; click My location; close and drive; ask for directions and listen to player replies; visit a shop, complete a paid mission, refuel, trigger a police stop and verify save/export/import; check both sides of a sign and traffic after sunset. Test HD and Low/Potato on landscape phone.
