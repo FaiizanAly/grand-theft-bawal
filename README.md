@@ -1,11 +1,11 @@
-# Grand Theft Bawal (GTB) — v1.5 Beta
+# Grand Theft Bawal (GTB) — v1.6 Beta
 By Faizan Ali. Created with ❤️ in India by Faizan Ali.
 
 A standalone, original Indian-town 3D browser prototype. No external dependencies, downloads, paid assets, music, APIs, or backend. All 3D shapes and texture assets are original procedural artwork. Bundled street voice clips are original Hindi recordings generated for two fictional speakers. The main Hindi dialogue uses browser speech synthesis.
 
 ## Play
-Open index.html in Chrome/Edge on a computer with WebGL enabled.
-Select Low or Potato and start the game. Click the world for mouse camera control (or use left/right arrow keys).
+Open index.html in Chrome/Edge on a computer with WebGL enabled, or visit the hosted URL in a mobile browser and rotate to landscape.
+Desktop starts in High; select Low or Potato for weaker hardware. Mobile starts in Low for performance. Click the world for mouse camera control (or use left/right arrow keys).
 WASD = walk/drive, Shift = run, Space = jump/brake, F = enter/exit nearby vehicle, E = interact with yellow job marker, G = talk to nearby NPC, B = open nearby snack shop, C = change outfit at home garage, Q = refill/charge, R = repair at a service point, T = emergency tow when stranded, H = horn, Esc = pause.
 Main Hindi dialogue requires an installed Hindi browser speech voice; subtitles always work. Nearby recorded Hindi calls play independently even when an installed Hindi browser speech voice is unavailable. Main browser speech is queued without canceling the previous line.
 
@@ -96,3 +96,9 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Nearby recorded calls fade as the player moves away and end outside 18 world units; native Hindi speech starts with distance-adjusted volume and stops outside 15 units. Native TTS cannot reliably change volume mid-utterance. Source-specific captions clear outside hearing range; the primary dialogue queue still avoids interruption by unrelated speakers.
 - Compact corner HUD: minimap, current area, time and cash; wanted stars only when wanted; health and stamina shown only when below full; vehicle meters only while driving; condition shown when damaged or at service. Jobs, nearby prompts and conversations appear as applicable. F1 toggles gameplay keys, F2 toggles FPS/traffic diagnostics, M toggles sound, Esc opens the menu.
 - Original sedan, hatchback and utility car profiles with wheel-well geometry, rear/front trim, mirrors, more detailed e-rickshaw roof/body, face and clothing details, and baked building/tree shadow atlas for High/Medium. This is still a stylized procedural low-poly game, not a photorealistic or copied GTA world.
+
+## v1.6 Beta — Mobile controls and bigger city
+- Portrait rotate-phone screen, landscape touch controls and automatic pause while rotated back to portrait. Walking joystick, run, jump, punch, enter/exit and interaction; driving pedals and steering; drag the free screen area to turn the camera. More menu includes talk, shop, horn, outfit, view and sound. Desktop keyboard/mouse retained.
+- Enlarged original fictional world from 340 × 340 to 500 × 500 world units (2.16 times the area). New outer ring road, commercial districts, 44 high-rise buildings, detailed glass/stone storefronts, sidewalks, palms, streetlights, curb markings and 17 traffic-signal junctions. Expanded minimap and connected traffic routes.
+- Reduced texture noise, stronger glass reflections and facade detail. Static geometry in spatial chunks, nearby rendering, mobile Low/30 FPS default and capped render resolution. Graphics remain stylized low-poly; actual frame rate varies by device.
+- No extra services or paid dependencies. Native-device browser performance and touch/audio behavior need real-device testing.

@@ -1,4 +1,4 @@
-# GTB v1.2 Beta — laptop testing
+# GTB v1.6 Beta — desktop and mobile testing
 
 Target: Acer Aspire A315-58, Intel Iris Xe, 8 GB RAM, Chrome/Edge desktop.
 High graphics starts by default; 30 FPS cap and adaptive resolution are enabled. Start with the default, then try Medium, Low or Potato if needed. The FPS counter is measured in the real browser.
@@ -46,3 +46,9 @@ JavaScript syntax, ZIP integrity and simulated game logic (using mock rendering/
 - Simulated Senthal route and job exist, sixth shuttle reached Senthal in isolated traffic test; taxi route calls from recorded bank, distance attenuation and out-of-range stop validated for audio mock and foreground speech mock. New four Hindi recordings encoded from generated source; timing and silence checked, audible pronunciation not independently confirmed.
 - Full health/stamina, no wanted level, no mission title and on-foot vehicle status correctly hidden; damaged health/stamina revealed. HTML ID uniqueness and required local asset references checked. Live browser HUD layout remains untested here.
 - Six shaders compiled on real Mesa GLES2, captured scene with generated shadow mask rendered offscreen; no GL error. This does not benchmark Iris Xe or verify browser rendering/audio.
+
+## v1.6 checks
+- On phone: open in portrait, rotate landscape, play with joystick and two simultaneous fingers, rotate back, then resume without losing position. Test camera dragging, button cancellation, pause menu scrolling and enter/exit controls.
+- Drive the central highway into the outer ring roads, visit the business district, check the signal lights, moving traffic and minimap bounds.
+- Check phone Low default and laptop High default (unless previously saved settings override). Measure real FPS and temperature on each target device.
+- Simulated mobile input/orientation and desktop logic plus Mesa GLES2 shader checks were performed; actual phone and Iris Xe browser FPS are unverified.
