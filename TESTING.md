@@ -79,3 +79,12 @@ Manual regression: start a new game or load an existing save; open map, zoom and
 ## v1.9.1 — Starting balance
 
 - Node syntax passed; mocked desktop/mobile and fallback tests confirm fresh balance of ₹20,000, New Game reset to ₹20,000, and restored balances of ₹0 and ₹4,525 remain unchanged. Existing gameplay/frame tests passed.
+
+## v2.0 — Banking and police
+
+- Mock desktop/mobile and derivative-free fallback: all graphics modes initialized, 13 ATM locations placed with safe approach points, 10 walking officers generated in each tested world.
+- ATM transfers preserve total wallet + bank funds, preset validation rejects invalid amounts, saved bank balance survives reload. New and legacy bank migration tested alongside previous cash balance tests.
+- Vendor purchase verified against cash and UPI independently; no charge to the other balance. Witnessed arcade heist generates reward and wanted level, spawns a nearby police car in Senthal, and persists cooldown; repeated heist during cooldown rejected.
+- Foot patrol step moves an officer along safe route; uniform mesh contains finite vertices. Live police pursuit and actual device rendering/audio remain manual tests.
+- No actual banking, UPI or payment network connections.
+- Five-star wanted UI test: repeated wanted increments cap at 5, active glyphs become filled, clearWanted restores 5 outlines, indicator stays visible with zero stars.

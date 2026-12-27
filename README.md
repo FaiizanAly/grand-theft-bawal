@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v1.9.1 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v2.0 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,9 +20,15 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v1.9.1 Beta?
+## ✨ What's new in v2.0 Beta?
 
-- 💰 **₹20,000 starting balance:** Every new game starts with ₹20,000 in virtual cash for shopping, vehicle service, challans and other expenses. Existing saves keep their saved balance.
+- 🏧 **ATMs:** Explore 13 possible ATM locations across Senthal and Bawal Nagar. Look for the blue ATM pins on the map; walk up and press E (or K).
+- 💵 **Wallet and bank:** New games start with ₹20,000 cash and ₹10,000 virtual bank money. Withdraw or deposit ₹500, ₹1,000 or ₹5,000; existing cash saves are preserved.
+- 📲 **UPI:** Select Cash or UPI before buying snacks, groceries or vehicles. UPI spends virtual bank funds only.
+- 🚨 **Arcade ATM heists:** A purely fictional optional game event. Nearby witnesses can shout and alert the police; each ATM has a five-minute cooldown.
+- ⭐ **Five-star wanted level:** Grey outline stars remain visible; active wanted stars glow yellow.
+- 👮 **Walking police:** Look for khaki-uniformed officers patrolling sidewalks, markets and the police chowki. A nearby officer can respond to a witnessed crime and stop a wanted player.
+- 💾 **Save compatibility:** Bank funds and ATM cooldowns now persist locally. Older saves receive the starter bank balance once when upgraded.
 
 ### Visual improvements from v1.9
 
@@ -60,7 +66,8 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 | **W A S D** | Walk / drive |
 | **Mouse** | Look around (click the game first) |
 | **Shift / Space** | Run / jump or brake |
-| **F / E** | Enter or exit vehicle / interact with a mission |
+| **F / E** | Enter or exit vehicle / interact with a mission or ATM |
+| **K** | Direct ATM interaction |
 | **G / B** | Talk / browse nearby shops |
 | **P / V** | Open map / change camera |
 | **H / J** | Horn / punch |

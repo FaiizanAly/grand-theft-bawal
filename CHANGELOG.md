@@ -103,6 +103,15 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Reduced texture noise, stronger glass reflections and facade detail. Static geometry in spatial chunks, nearby rendering, mobile Low/30 FPS default and capped render resolution. Graphics remain stylized low-poly; actual frame rate varies by device.
 - No extra services or paid dependencies. Native-device browser performance and touch/audio behavior need real-device testing.
 
+## v2.0 — Banking, street economy and foot patrols
+
+- Original procedural GTB Bank ATMs at 13 candidate locations, visible on minimap and world map. Interact on foot using E or K. Cash deposits/withdrawals transfer funds between two finite virtual balances.
+- Starting wallet remains ₹20,000; a new virtual bank balance of ₹10,000 is added for fresh and legacy saves. Cash and fictional UPI purchasing use their own balance, and the existing save format remains compatible.
+- Optional abstract arcade heist with random virtual cash reward, witness report, wanted level, nearby police response and a persisted five-minute ATM cooldown. The game contains no real ATM operation/security simulation or payment integration.
+- Five-star wanted display: five persistent outlines, yellow stars as wanted level increases; cap raised from three to five.
+- Khaki foot patrols walk safe sidewalk routes, react to existing wanted state and can stop the on-foot player. Existing vehicle police system preserved and Senthal chase spawn points extended.
+- New Hindi witness/chase lines use existing crowd audio and Hindi browser speech/subtitles for unmatched lines.
+
 ## v1.9.1 — Starting balance
 
 - Start a new game with ₹20,000 in in-game rupees. New Game resets to the same amount; loading existing progress preserves the saved balance, even zero.

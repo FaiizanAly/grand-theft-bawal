@@ -105,3 +105,20 @@ body.mobileGame #shopItems button,body.mobileGame #closeShop,body.mobileGame .st
 #mapPlus,#mapMinus,#mapClose{min-width:36px;font-size:18px;line-height:1}
 .mapLegend{display:flex;align-items:center;gap:6px;font-size:11px;color:#c8d9cc;white-space:nowrap}.mapLegend i{display:inline-block;height:9px;width:9px;border-radius:50%}.mapPlayer{background:#faf5e4}.mapJob{background:#ffc84d}.mapPlace{background:#8be1c7}
 @media(max-height:400px){#mapDialog{gap:5px;padding:6px 10px}.mapTop h2{font-size:15px;margin:0}.mapTop #mapLocation{font-size:9px}.mapActions button,#mapClose{padding:5px 8px}.mapLegend{font-size:9px;gap:4px}}
+
+/* Fictional banking: compact modal and clearly separated wallet / bank balances. */
+#atmDialog{position:absolute;inset:0;z-index:12;background:#101c26c9;display:grid;place-items:center;padding:16px}
+#atmDialog[hidden],#atmRobConfirm[hidden]{display:none!important}
+.atmPanel{max-width:470px;max-height:92dvh;overflow:auto;touch-action:pan-y;border-color:#57818a;background:#17292c}
+.atmHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.atmHeading h2{margin:8px 0 12px;font-size:25px;color:#eaf4e9}
+#atmClose{border:1px solid #52706d;background:#203a3b;border-radius:8px;padding:8px 12px;color:#e5eeea}
+.atmBalances{display:grid;grid-template-columns:1fr 1fr;gap:8px}.atmBalances>div{background:#203e3e;border:1px solid #416461;border-radius:9px;padding:10px}.atmBalances span{display:block;color:#b7ceca;font-size:11px}.atmBalances strong{display:block;color:#ffd18a;font-size:23px;margin-top:4px;font-variant-numeric:tabular-nums}
+.atmTransaction h3{font-size:13px;margin:12px 0 5px;color:#d0e1d9}.atmAmounts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.atmAmounts button,.paymentMethods button,.atmRisk{border:1px solid #52766f;border-radius:7px;background:#2d4845;color:#f1f6f4;padding:9px;font-weight:700}.atmAmounts button:disabled,.atmRisk:disabled{opacity:.40;cursor:not-allowed}#atmFeedback{font-size:13px;color:#c6dfce;margin:12px 0 9px}.atmRisk{width:100%;background:#503536;border-color:#b27062;color:#ffd7cf}#atmRobConfirm{margin-top:9px;border:1px solid #80544b;padding:10px;border-radius:8px;background:#352b2c}#atmRobConfirm p{font-size:13px;margin:0 0 8px}#atmRobConfirm .atmAmounts{grid-template-columns:1fr 1fr}#atmRobGo{background:#a34f40;border-color:#ca7c65}
+.paymentMethods{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:4px 0 8px}.paymentMethods button[aria-pressed=true]{background:#edb956;color:#172728;border-color:#ffd88d}.mapATM{background:#69b4ff}
+@media(max-height:450px){.atmPanel{padding:12px 16px;max-height:94dvh}.atmHeading h2{font-size:20px;margin:3px 0 5px}.atmBalances>div{padding:6px 9px}.atmBalances strong{font-size:18px}.atmTransaction h3{margin:6px 0 4px}.atmAmounts button,.atmRisk{padding:6px}.atmPanel small{margin-top:6px}.paymentMethods button{padding:6px}#atmFeedback{margin:5px 0}#atmDialog{padding:5px}}
+
+/* Five-star wanted indicator: always visible, outlined inactive stars. */
+#wanted{display:inline-flex;align-items:center;gap:1px;letter-spacing:0;white-space:nowrap;font-size:15px;line-height:1;font-family:Arial,sans-serif}
+#wanted span{color:rgba(233,240,237,.46);text-shadow:none;transition:color .15s ease}
+#wanted span.activeStar{color:#ffcc49;text-shadow:0 0 5px rgba(255,194,60,.36)}
+@media(max-height:450px){#wanted{font-size:12px;gap:0}}
