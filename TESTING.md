@@ -67,3 +67,11 @@ JavaScript syntax, ZIP integrity and simulated game logic (using mock rendering/
 - Actual browser rendering, sound playback quality and device performance still need manual testing on a phone and Iris Xe. Tests use mocked DOM/audio and real driver shader compilation, not a device benchmark.
 
 Manual regression: start a new game or load an existing save; open map, zoom and pan; click My location; close and drive; ask for directions and listen to player replies; visit a shop, complete a paid mission, refuel, trigger a police stop and verify save/export/import; check both sides of a sign and traffic after sunset. Test HD and Low/Potato on landscape phone.
+
+## v1.9 checks
+
+- Node syntax validation passed for game and both embedded asset scripts.
+- Mesa EGL OpenGL ES 2 shader compile/link passed for material, sky, sign and derivative-free fallback.
+- Desktop, mobile and derivative-free fallback mocked frame tests passed with Potato, Low, Medium and HD; save/apply, minimap open and zoom, camera pitch, recorded Hindi player dialogue, all six vehicles, player model and night lamp/glow generation.
+- Embedded atlas image dimensions and README-linked local assets verified; original bundled voice script unchanged from v1.8.
+- Actual visual output, FPS on physical Intel Iris Xe/mobile devices and GitHub SVG animation playback require manual testing. New reflections are analytical approximations; lighting is not ray traced.

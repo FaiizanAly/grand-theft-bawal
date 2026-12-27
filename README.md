@@ -1,123 +1,97 @@
-# Grand Theft Bawal (GTB) — v1.8 Beta
-By Faizan Ali. Created with ❤️ in India by Faizan Ali.
+<div align="center">
 
-A standalone, original Indian-town 3D browser prototype. No external dependencies, downloads, paid assets, music, APIs, or backend. All 3D shapes and texture assets are original procedural artwork. Bundled street voice clips are original Hindi recordings generated for two fictional speakers. The main Hindi dialogue uses browser speech synthesis.
+<img src="assets/readme-banner.svg" alt="Grand Theft Bawal — Har mod pe bawal!" width="100%">
 
-## Play
-Open index.html in Chrome/Edge on a computer with WebGL enabled, or visit the hosted URL in a mobile browser and rotate to landscape.
-Desktop starts in High; select Low or Potato for weaker hardware. Mobile starts in HD with adaptive resolution; Low/Potato are available. Click the world for mouse camera control (or use left/right arrow keys).
-WASD = walk/drive, Shift = run, Space = jump/brake, F = enter/exit nearby vehicle, E = interact with yellow job marker, G = talk to nearby NPC, B = open nearby snack shop, C = change outfit at home garage, Q = refill/charge, R = repair at a service point, T = emergency tow when stranded, H = horn, Esc = pause.
-Main Hindi dialogue requires an installed Hindi browser speech voice; subtitles always work. Nearby recorded Hindi calls play independently even when an installed Hindi browser speech voice is unavailable. Main browser speech is queued without canceling the previous line.
+<br>
 
-## Deploy
-Upload the contents of this folder to a static hosting project (Vercel/Netlify). No build command or framework required. Use the folder containing index.html as the publish directory.
+<a href="https://grand-theft-bawal.vercel.app/"><img src="assets/readme-play.svg" alt="PLAY GAME" width="266"></a>
 
-## Scope
-Prototype: 3D garage, original town, market carts, traffic, pedestrian models, drivable cars/e-rickshaws, simplified collisions, traffic irregularities, randomized Hindi subtitles, optional Hindi speech, minimap, graphics controls. Physics is arcade-style; traffic, camera collision, world detail, vehicle theft, dialogue, sound and performance still need iteration. Five basic jobs, money/completed-job saves in browser storage, and a simplified police pursuit are included. Advanced vehicle physics, full character animations, and complete save-state persistence are not yet included. Target hardware Intel Iris Xe/8 GB RAM, not benchmarked. Working title only; verify naming rights before public release.
+<br>
 
-## v0.2 additions
-- Road-aware driver routing, crossing turns, divider shortcut behavior, wrong-side drivers and stop-and-go traffic.
-- Original scooter and bike models, market carts with produce and food trays, vendors, station landmark and random market/battery events.
-- Nearby-only dynamic rendering in Low/Potato settings. Updated credit without brackets.
+<img src="assets/readme-badges.svg" alt="v1.9 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
-## v0.3 additions
-- Jobs: Chai Pe Charcha, Station Express, Samosa Delivery. Follow yellow markers and press E. Tuk-tuk required for Station Express.
-- Earn rupees; completed job counter and money are saved locally when browser storage is available.
-- Taking an NPC vehicle adds wanted level; basic police pursuit, fines and garage respawn. Police navigation is simplified and can be blocked by buildings/traffic.
-- New police station, job HUD, minimap markers.
+**No download. No login. Just open the game and enjoy the bawal.**
 
-## v0.4 additions
-- Accelerated day/night lighting and changing clear, cloudy or rainy weather. Weather tint, fog and lightweight screen rain; no ray tracing or dynamic shadows.
-- Procedural wind/rain, footsteps, bird chirps, distant horns, police siren. No music, API or external audio downloads.
-- Fictional police checking: in-game challan, satirical kharcha-paani choice or return to garage. Choices spend game currency, never real money. Hindi speech needs an installed Hindi voice; subtitles always appear.
+</div>
 
-## v0.5 additions
-- 340 × 340 world units (previously 220 × 220), rural fields, Rampur Gaon, a highway, dhaba and EV service stop.
-- Truck and bus models and a small number of highway vehicles.
-- Random temporary cow, wedding procession, breakdown and cricket events, with simplified traffic obstruction.
-- Additional village delivery and dhaba missions and an expanded minimap.
+---
 
-## v0.6 additions
-- Five outfits selectable with C at the garage, saved in local storage.
-- Fuel or battery level, distance-based consumption, collision damage, reduced performance and low-level warnings.
-- Refuel/charge and repair at the home garage or highway stop with earned in-game rupees. Low-condition emergency service at home and emergency towing avoid permanently stranded vehicles.
-- Vehicle condition is session-only; money, completed jobs, and outfit persist when browser storage is allowed.
+## 🎮 Welcome to Grand Theft Bawal!
 
-## v0.7 additions
-- NPCs with named roles and 43+ original Hindi conversation lines plus paired public banter. Press G while on foot near a person. Dialogue subtitles work without Hindi TTS.
-- Browse snack stalls and the dhaba with B; buy snacks using earned in-game rupees to restore the character stamina meter. Sprinting drains stamina; resting restores it. No real purchases.
-- Walking pedestrians pause and face you during conversations. Crossing pedestrians can slow traffic, and some cross without waiting.
+GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## v0.8 additions
-- Original low-poly rounded heads, articulated limbs, round vehicle wheels, street furniture, zebra crossings, translucent contact shadows (Low/Medium) and smoothed camera. Press V to cycle three views.
-- Fictional non-graphic vehicle/pedestrian impacts: temporary flatten/fall or short tumble, original nearby reaction lines, NPC recovery.
-- Nearby police officers or a patrol car with unobstructed line of sight must witness a theft to trigger pursuit. No witness means no automatic alert.
-- Ambient speech is restricted to nearby speakers and events. TTS remains device dependent.
+## ✨ What's new in v1.9 Beta?
 
-## v0.9 additions
-- Reusable character and vehicle vertex templates, cached shader locations, distance culled signs, selectable 30/60 FPS cap and adaptive resolution when rendering falls behind.
-- Fullscreen controls, auto-pause on tab hiding, full progress snapshots (player position, current vehicle condition and energy, mission stage, outfit, game money, clock/weather and settings). Auto-save every 20 game seconds, pause and page exit.
-- Export/import GTB-save.json to transfer progress across extracted versions or browser origins. Old progress-only saves supported. Active police chases, random events and NPC positions reset on reload; vehicle state is saved for the occupied vehicle, not every car in the world.
+- 🛣️ **Sharper textures:** 2048 × 1024 procedural road, wall, brick, grass and metal textures, plus surface bump and roughness detail in HD.
+- 🌅 **Improved atmosphere:** warm sunlight, world-facing clouds, sunset, nighttime and softer distance haze.
+- 🚗 **Vehicle finish:** refined body details, sky-based paint and glass reflections, and simulated night headlight glow.
+- 🌧️ **Rain effects:** wet asphalt sheen and more believable lighting in rainy weather.
+- 🏘️ **Town detailing:** improved trees, building trim, rooftop tanks and shop/street materials.
+- 📱 **Adaptive graphics:** HD is the default; Medium, Low and Potato remain available for slower devices.
 
-## v1.0 Beta additions
-- 24 original three-turn crash arguments: pedestrian or driver, playable character reply, NPC comeback. Local passing greetings and character replies, including Namaste, Salaam Alaikum, Sat Sri Akal, and everyday greetings. No greeting-based behavioral stereotypes.
-- Nearby struck NPCs may recover, return shouting, attract other nearby pedestrians, and engage in temporary non-graphic slapstick confrontation. Crowd disperses after a short period or when player leaves.
-- Vehicle-oriented bounding-box collisions and context-specific crash dialogue. High is the default for new saves, with adaptive resolution, Potato/Low/Medium alternatives. Distinct sloped car profiles, detailed rims, mirrors, grilles, service lights, bike and scooter bodies, shop facades and procedural surface detail. Graphics remain stylized, not photorealistic.
+> Graphics are original and stylized, not a photorealistic replica. Actual FPS depends on your device and browser.
 
-## v1.1 Beta — Adda and local street life
-- Five signed tuk-tuk bays: Bareilly, Pilibhit, Hafizganj, Nawabganj, Rithora. Names are route labels inside the fictional map; stops are not actual geographic towns. NPC tuk-tuks call for passengers, load three visible riders, drive to their route stop, unload and return.
-- E while driving a tuk-tuk near the adda starts a paid in-game passenger service when no job is active. Follow the yellow route marker.
-- Market vendor calls correspond to their own merchandise, plus nearby customer conversations.
-- Bike/scooter collisions can tip a bike, throw its rider in a non-graphic arcade fall, trigger realistic-funny nearby dialogue, and let the rider recover; works for player and some NPC traffic conflicts.
+## 🗺️ What can you do?
 
-## v1.2 Beta — Neighborhood reactions and visual overhaul
-- Owners shout for help, pursue their stolen vehicles and attempt to take back stationary vehicles; the police witness rule still applies.
-- Walking bumps trigger Hindi exchanges, occasional crowd escalation and non-graphic arcade scuffles. J performs a short punch; health and stamina are reduced by public scuffles, and depleted health returns the player to the garage.
-- Passing drivers sometimes stop and ask for directions; 1 answers using the fictional map and 2 says you do not know.
-- Gradient sky, clouds, sunglow, optional normal-based daylight/specular shader with low-power fallback, more building facade details and layered tree canopy meshes. Assets are procedural and remain stylized rather than photorealistic.
+| | Gameplay |
+|---|---|
+| 🚘 | Walk, drive cars, bikes, electric scooters, buses and tuk-tuks. |
+| 🏙️ | Explore Senthal, local mohallas, the railway station, bazaar and countryside. |
+| 🛺 | Pick up passengers, visit busy tuk-tuk addas and earn fares. |
+| 💸 | Complete simple missions, earn rupees, buy snacks or an electric scooter. |
+| 🗣️ | Hear funny Hindi NPC conversations, greetings, arguments and local vendor calls. |
+| 🚦 | Navigate traffic signals, occasional wrong-side drivers, jams and unexpected events. |
+| 🚨 | Encounter fictional police checks, pursuits and in-game challans. |
+| 🛍️ | Visit Faizan Enterprises, roadside shops, food stalls and local markets. |
+| 🌦️ | Experience changing weather, day/night cycles and spontaneous street events. |
+| 🧭 | Open the interactive map, zoom, locate yourself and follow mission markers. |
+| 💾 | Save your progress locally or export a backup. |
 
-## v1.3 — Street voices and textured visuals
-- Three simultaneous independent nearby sound channels and a separate main dialogue lane. Distance-based volume and source-specific market, passenger and adda calls, with individual subtitles. 15 bundled lightweight synthetic calls, with approximate Hindi pronunciation; natural Indian recordings are not yet included.
-- Salaam greeting gets the player response “वालेकुम अस्सलाम भाई! और सब बढ़िया?”
-- Original 1024×512 material atlas (asphalt, plaster, pavement, vegetation, corrugated metal, brick, glass and generic surface), textured High/Medium rendering with metallic paint highlights, chamfered car bodies and 18-segment wheels, taller skyline buildings, sidewalks, service canopy and concrete garage forecourt. Low/Potato retained.
-- Screenshot was used only as a stylistic reference; this is not a photorealistic replica. No assets from that pictured game were used. Realistic rigged characters and vehicle art remain a future upgrade.
+## 🕹️ How to play
 
-## v1.4 — Hindi voices, retro town art and smoother traffic
-- Replaced all 15 approximate-pronunciation background clips from v1.3 with 22 original Hindi dialogue clips from two fictional voices. Uses up to three independent nearby playback channels with separate captions. No runtime voice-generation API needed.
-- Foreground native Hindi speech queue: no cancellation on new dialogue; argument replies wait for the current utterance to complete. Mute/pause intentionally stop speech. Main dialogue is still single-channel on browsers, recorded Hindi background voices can overlap.
-- Added situation-specific funny slangs for collisions and walking bumps, including “तेरी अकल क्या घास चरने गई है क्या?”
-- Original retro 3D art pass: roadside houses and verandas, paved walkways, pitched roofs, palms, electrical poles and wires, warmer materials, adjusted chase camera and brighter new-game daylight. Improved shader precision removes severe road striping visible in the offscreen render. Not a replica of another game.
-- Nine working timed traffic junctions, red/amber/green lights and zebra markings. Most drivers obey; a small minority can violate. Reduced wrong-side spawn frequency, increased normal traffic speeds and vehicle speed limits, distance-based following, gradual acceleration/braking, low-probability NPC bike collisions, recovery movement for overlapping cars. Previous free-roam, police, market, adda, job and save features remain.
-- Tested with simulated game logic and real Mesa GLES2 shaders/scene rendering. Full browser gameplay/audio and hardware FPS are still not measured.
+### 💻 Laptop / PC
 
-## v1.5 — Senthal, positional voices and compact HUD
-- Senthal is a sixth fictional in-game route, with its own stand bay, Senthal Chowk shelter, passenger delivery job and random direction request. Route names are inspired by actual place names; distances and geography are intentionally fictional. Existing five routes remain.
-- Four more original Hindi recorded lines (26 total), including Senthal destination call, question and boarding call. All nearby city tuk-tuks with named routes can announce destinations, not just the station vehicles.
-- Nearby recorded calls fade as the player moves away and end outside 18 world units; native Hindi speech starts with distance-adjusted volume and stops outside 15 units. Native TTS cannot reliably change volume mid-utterance. Source-specific captions clear outside hearing range; the primary dialogue queue still avoids interruption by unrelated speakers.
-- Compact corner HUD: minimap, current area, time and cash; wanted stars only when wanted; health and stamina shown only when below full; vehicle meters only while driving; condition shown when damaged or at service. Jobs, nearby prompts and conversations appear as applicable. F1 toggles gameplay keys, F2 toggles FPS/traffic diagnostics, M toggles sound, Esc opens the menu.
-- Original sedan, hatchback and utility car profiles with wheel-well geometry, rear/front trim, mirrors, more detailed e-rickshaw roof/body, face and clothing details, and baked building/tree shadow atlas for High/Medium. This is still a stylized procedural low-poly game, not a photorealistic or copied GTA world.
+| Key | Action |
+|---|---|
+| **W A S D** | Walk / drive |
+| **Mouse** | Look around (click the game first) |
+| **Shift / Space** | Run / jump or brake |
+| **F / E** | Enter or exit vehicle / interact with a mission |
+| **G / B** | Talk / browse nearby shops |
+| **P / V** | Open map / change camera |
+| **H / J** | Horn / punch |
+| **C / Q / R** | Outfit / refill or charge / repair |
+| **Esc** | Pause |
 
-## v1.6 Beta — Mobile controls and bigger city
-- Portrait rotate-phone screen, landscape touch controls and automatic pause while rotated back to portrait. Walking joystick, run, jump, punch, enter/exit and interaction; driving pedals and steering; drag the free screen area to turn the camera. More menu includes talk, shop, horn, outfit, view and sound. Desktop keyboard/mouse retained.
-- Enlarged original fictional world from 340 × 340 to 500 × 500 world units (2.16 times the area). New outer ring road, commercial districts, 44 high-rise buildings, detailed glass/stone storefronts, sidewalks, palms, streetlights, curb markings and 17 traffic-signal junctions. Expanded minimap and connected traffic routes.
-- Reduced texture noise, stronger glass reflections and facade detail. Static geometry in spatial chunks, nearby rendering, mobile Low/30 FPS default and capped render resolution. Graphics remain stylized low-poly; actual frame rate varies by device.
-- No extra services or paid dependencies. Native-device browser performance and touch/audio behavior need real-device testing.
+### 📱 Mobile
 
-## v1.8 — Senthal retro visuals, voices & camera
+1. Open the [game link](https://grand-theft-bawal.vercel.app/).
+2. Rotate your phone to landscape.
+3. Use the on-screen joystick and action buttons. Drag the screen to look around.
 
-- Original deterministic 1024 × 512 material atlas: patched asphalt, cracked damp plaster, concrete, grass, weathered shutters, bricks, glass and general surfaces. Mipmapping and up to 4× anisotropic filtering when supported; fallback for older WebGL devices.
-- Warm afternoon/sunset lighting, directional sun, horizon-matched distance fog, ground-contact grime and restrained grading. New games start at 16:24; restored progress keeps its saved time.
-- Existing low-poly meshes refined with cached vehicle trims and clothing seams; brighter night-time vehicle lamps in a separate emissive pass. Collision bounds, vehicle motion and game economy are unchanged.
-- 24 additional recorded Hindi player-reply clips (82 bundled clips total); staggered ambient voices, no crowd starting during the player's response, spatial fade, conversational direction clips. Some unmatched NPC dialogue remains dependent on browser Hindi speech support.
-- Click/tap minimap or press P for full map; zoom with buttons/wheel/pinch, pan, recenter and show overview. Minimap tracks the player. Mouse or touch camera supports vertical orbit. Signs read from both faces.
-- HD remains default on desktop and mobile; Low/Potato skip the heavy material calculations. No external asset downloads or runtime dependencies.
-- Full standalone folder; optionally regenerate the deterministic atlas with `python tools/generate_materials.py` (Pillow and NumPy only for asset authoring, not needed to play).
+## ⚙️ Graphics settings
 
-## v1.7 — Senthal expansion
-- Original stylized game district based on the general shape visible in the supplied Google Maps reference: an angled through road, branching narrower alleys and mixed-width local roads. The new district is connected to the existing city via the north highway. Its distances, geometry and locations are fictionalized and compressed, not a survey or a literal copy of Google Maps. No map tiles or runtime Maps API are bundled.
-- 34 graph nodes, 49 connected road segments, 22 named neighborhood/landmark entries, 5 additional timed signal junctions, new market stores, station, dealership, Babu Bhai Market, small fairground and decorative religious and cemetery landmarks. New game starts outside the dealership; previous saves are accepted. Map dimensions now approximately 500 × 700 world units.
-- New AI-driven town traffic and 3 local tuk-tuk services, boarding/unloading, fare counters and occasional negotiated fares. Locals can ask for landmark, showroom, or repair directions, and the minimap highlights a route for the current job. Some dialogues use fictional directional guidance, not real directions.
-- Repeatable paid jobs with randomized assignment, additional mission variants, showroom purchasing and saved ownership; food, clothes, refueling, service and fictional police fees use in-game currency. No real transactions.
-- 32 new recorded Hindi lines added to the previous 26, for 58 MP3 clips; many more scripted lines use installed Hindi browser speech synthesis (otherwise subtitles). Six independent positional recording channels plus foreground dialogue using Web Audio with a compressor and pre-decoding. MP3 replaces earlier Ogg clips for mobile compatibility. Native-device TTS availability remains browser dependent; actual Hindi pronunciation and playback on a phone require testing.
-- HD mobile default, device pixel ratio-aware resolution with adaptive scaling, sharper sign textures/mipmaps, nearby rendering limits. New town layout is seeded. Actual phone and Iris Xe frame rate are not measured.
-- Original map reference: https://maps.app.goo.gl/VmjNiPA5UUPXpzuy5 (observed general town shape). The fictional game is not affiliated with Google Maps, GTA, or real public institutions.
+Start with **HD — Adaptive**. If the game feels slow, choose Medium, Low or Potato in the pause menu. The 30 FPS cap is recommended for everyday laptops and phones. WebGL hardware acceleration must be available.
+
+## 💾 Your progress
+
+Progress is saved in your browser. Use **Export save** before switching browsers, devices or extracted ZIP versions; then **Import save** in the game to recover supported progress. All money and purchases are virtual, not real.
+
+<details>
+<summary>🛠️ Play offline / developer information</summary>
+
+Extract the complete project and open `index.html`, or use a local static server. No build step, account, paid assets or external asset downloads. Game visuals and sound are bundled. Some additional Hindi dialogue uses the browser's installed Hindi voice when available.
+
+Static deployment works with Vercel or Netlify. See [CHANGELOG.md](CHANGELOG.md) for previous versions and [TESTING.md](TESTING.md) for test coverage.
+
+</details>
+
+---
+
+<div align="center">
+
+**Created with ❤️ in India by Faizan Ali**
+
+[Portfolio](https://dev-faizan.vercel.app/) · [GitHub](https://github.com/FaiizanAly) · [Instagram](https://www.instagram.com/faiizanaly/)
+
+</div>
