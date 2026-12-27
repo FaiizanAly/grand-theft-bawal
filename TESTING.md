@@ -88,3 +88,8 @@ Manual regression: start a new game or load an existing save; open map, zoom and
 - Foot patrol step moves an officer along safe route; uniform mesh contains finite vertices. Live police pursuit and actual device rendering/audio remain manual tests.
 - No actual banking, UPI or payment network connections.
 - Five-star wanted UI test: repeated wanted increments cap at 5, active glyphs become filled, clearWanted restores 5 outlines, indicator stays visible with zero stars.
+
+## v2.0.1 — Weather and time
+
+- Simulated desktop/mobile and derivative-free fallback tests passed: 120 active seconds advance one in-game hour; weather does not change before its schedule; clear transitions to cloudy; rain transitions to cloudy; visual fade values interpolate; weather timer and visual values survive save/load.
+- Existing ATM, UPI, patrol, wanted, audio, map, camera and frame tests passed. Real-device visual transitions remain manual checks.

@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v2.0 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v2.0.1 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,7 +20,12 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v2.0 Beta?
+## ✨ What's new in v2.0.1 Beta?
+
+- 🕰️ **Slower time:** A full in-game day now lasts 48 minutes of active play (one game hour equals two real minutes).
+- 🌦️ **Natural weather:** Clear skies last 6–10 minutes, cloudy conditions 4–6 minutes, and rain 2–4 minutes. Clouds, rain, fog, road wetness and lighting fade smoothly instead of changing instantly. Weather progress is saved.
+
+### Banking and police improvements from v2.0
 
 - 🏧 **ATMs:** Explore 13 possible ATM locations across Senthal and Bawal Nagar. Look for the blue ATM pins on the map; walk up and press E (or K).
 - 💵 **Wallet and bank:** New games start with ₹20,000 cash and ₹10,000 virtual bank money. Withdraw or deposit ₹500, ₹1,000 or ₹5,000; existing cash saves are preserved.

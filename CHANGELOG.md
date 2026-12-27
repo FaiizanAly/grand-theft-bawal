@@ -103,6 +103,13 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Reduced texture noise, stronger glass reflections and facade detail. Static geometry in spatial chunks, nearby rendering, mobile Low/30 FPS default and capped render resolution. Graphics remain stylized low-poly; actual frame rate varies by device.
 - No extra services or paid dependencies. Native-device browser performance and touch/audio behavior need real-device testing.
 
+## v2.0.1 — Slower time and weather
+
+- Full game day now takes 48 minutes of active gameplay, rather than four minutes. Paused menus do not advance time.
+- Clear weather 6–10 minutes, cloudy 4–6 minutes, rainy 2–4 minutes. Rain transitions through clouds, with smooth lighting, fog, rain opacity and wet-road changes.
+- Weather duration/visual transition progress saved with backward-compatible defaults; New Game resets to a clear spell.
+- Other gameplay timing is unchanged.
+
 ## v2.0 — Banking, street economy and foot patrols
 
 - Original procedural GTB Bank ATMs at 13 candidate locations, visible on minimap and world map. Interact on foot using E or K. Cash deposits/withdrawals transfer funds between two finite virtual balances.
