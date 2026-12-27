@@ -175,3 +175,57 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Spatial collision index, lazy GPU world chunks and sign textures, distance-based vegetation and population, cached vehicle/character geometry, instancing with fallback.
 - Auto/Low/Medium/High/Ultra presets, custom settings, adaptive resolution and saved graphics options. Existing gameplay, offline audio, banking, missions, cash drops and save system retained.
 - Beta scope: simplified navigation/physics, baked and contact shadows rather than a full dynamic shadow-map system, analytic fog rather than ray-marched volumetrics. See TESTING.md for measured mock costs and unverified real-device behavior.
+
+
+### v2.2 Beta — Fuel, traffic, two-wheelers and navigation quality-of-life pass
+
+- Per-distance energy rates lowered: ordinary car 0.006%, bike 0.0045%, EV 0.004%, truck/bus 0.008% per world unit. No idle drain.
+- Added real in-game fuel and EV charging forecourts, nine dedicated sites including the highway stop. Service pins are green. Refill modal offers cash/UPI, with actual wallet deduction and 100% restoration; roadside emergency assistance costs extra. Tow finds the nearest dedicated station with a safe clear space, preserves empty energy until paid, and recovers damaged vehicles enough to move when fueled.
+- Local proximity population replenishment now covers Senthal, core roads and expanded districts; caps adapt to traffic graphics setting and mobile. Strict signal/left-lane logic retained; congestion is possible.
+- Three original motorcycle and two scooter styles; model selection saved with purchases and driven vehicle. Food/drink vendors expose a direct interaction button; payment increases stamina and clears exhaustion when recovered.
+- Offline road-graph navigation with map tap/click pin, distance display, path recalculation, save persistence and heading-up minimap. Full map stays north-up for planning; route uses nearest connected road and is not navigation for the real town.
+- No game version change; existing save format retained.
+
+
+## v2.3 Beta — Cinematic realism
+
+- Retain v2.2 material atlases, procedural HDRI, PBR normal/roughness, baked AO, rain and dust particle system, planar wet-road reflections, FXAA and tone mapping.
+- Add projected, length-changing soft shadows for nearby cars and trees, using a blue-grey color and a widening penumbra. This is a lightweight approximation rather than a full scene shadow-map pass.
+- Add navigable Green Belt freshwater lake park, map marker, shoreline/path and original surrounding trees. Water has time-varying normals, roughness 0.18, Fresnel blending and a mirrored scene plus sky in compatible desktop High/Ultra. Wet-road mirror pass is retained away from the lake. No frozen lake or snow weather.
+- Refine sky cloud tint at golden hour, indirect ambient tint and near-ground haze attenuation using existing baked occlusion.
+- Add depth-tested additive headlight shafts in low light/rain, with existing glow preserved. Volumetric-style geometry, not ray-marched volumetric shadows.
+- Add film grain and gentle vignette; subtle warm highlights and blue shadows after existing FXAA, bloom and tone mapping.
+- Add selectable depth-reprojected camera-motion blur using current inverse VP, previous VP and depth rejection, plus a focus mask around player vehicle. High/Ultra compatible desktop only; Auto/Medium/Low default off. Devices without the depth texture extension safely skip it. Does not provide individual object motion vectors or perfect object isolation.
+- Keep existing three weather states, local economy, traffic, audio, controls, missions, map pin, and save schema. Snow-only texture, tread, SSS and particle requests intentionally omitted.
+
+
+### v2.3 Beta — Monsoon, living lake and light snowfall
+
+- Local directional depth shadow mapping on compatible desktop High/Ultra, with PCF softening and projected/contact fallback. Six nearby streetlight sources provide attenuated surface lighting.
+- Refined lake shoreline foam, rocks, boats, benches, seated visitors, a functional chai stall and decorative balloon seller; original freshwater lake remains.
+- Rain splashes, near-ground mist, shoreline spray, wind-animated palms, occasional lightning and NPC umbrellas. Existing effects remain adaptive.
+- Added rare Snowfall weather: 70–120 seconds, reached from Cloudy and returning through Cloudy. Sparse falling particles drift and disappear on ground contact, with no permanent snow accumulation or frozen surfaces. Existing weather saves remain compatible; snow intensity is saved independently from rain. Weather effects off clears particles.
+- Retains original WebGL architecture and free offline assets; no new library or external download. No version increment.
+
+
+## v2.4 Beta — Advanced Realism & Starter Supercar
+
+- Add a free original red Vortex GT at the new-game spawn. No cost or theft flag. Save the starter car separately (including parking and condition); existing saves without a starter remain unchanged, and reset generates exactly one new starter.
+- Add layered clearcoat Fresnel/specular and distance-faded glitter, eight-step luminance-derived parallax occlusion on selected nearby surfaces, backlighting on tagged leaves and deterministic roof trim/vent/panel details.
+- Improve dynamic HDR radiance with local world-block skyline approximation; existing planar reflections remain. This is not a full local cubemap.
+- Ultra uses two nested orthographic shadow ranges blended at the near-map edge. High retains a single depth map; mobile/low fall back. No full camera-frustum cascade system.
+- Procedural analytic rain ripple rings and boat wakes; no fluid grid. Smoke uses four-sample density sprites, not a 3D volume simulation.
+- Depth-aware heat distortion and screen-space radial sun shafts on compatible desktop. Rigid-body velocity pass on nearby intact vehicles and pedestrians; camera motion remains separately depth-reprojected. No individual limb, wheel or deforming-part velocity vectors.
+- Preserve light snowfall and all existing gameplay.
+
+
+## v2.5 Beta — Performance & Driving Quality of Life
+
+- Conservative AABB frustum tests for static chunks, signs, planar reflections and near/far shadow passes. Bounds include tree wind padding. Existing geometry and collision data retained.
+- Per-physics-step 18-unit spatial vehicle grid for collision and traffic following queries. Candidate IDs preserve array order; actual SAT collision and following checks are unchanged. A safety margin covers small movements; external/larger-step calls still scan the full array.
+- Track static GPU mesh bytes; periodically evict stale far chunks and trim stale resources above soft budgets (20 MiB mobile, 38 MiB desktop), including off-screen sign textures. Budget excludes other GPU resources, and is not a hard cap.
+- Adaptive scale now recovers after 12 good sample windows; UI dialogs do not drive degradation. Limit internal pixel area to roughly 3.89 million. Avoid redundant canvas reallocations.
+- Personal starter-car marker and My car navigation button; no teleportation or automatic replacement. Full map suspends 3D rendering. Optional F2 workload indicators added.
+- Continue supporting existing saves and retain all prior features, weather and graphics presets.
+
+- All player-controlled vehicle fuel/battery consumption reduced by 70% per distance relative to v2.4: car 0.0018%, bike 0.00135%, EV 0.0012%, heavy vehicle 0.0024% per world unit. No idle drain; service and prices unchanged.

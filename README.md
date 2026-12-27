@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v2.2 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v2.5 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,7 +20,54 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v2.2 Beta? — Open World & Realism
+## ✨ What's new in v2.5 Beta? — Performance & Driving Quality of Life
+
+- ⛽ **70% slower fuel and battery drain:** all vehicles consume 30% of their v2.4 per-distance energy; idle use remains zero. Refill prices and charging behavior are unchanged.
+- ⚡ **Smarter rendering:** world chunks and shop signs outside the camera frustum are skipped, including mirrored views and shadow-map chunks where applicable.
+- 🚦 **Traffic optimization:** a nearby-vehicle spatial grid avoids scanning distant cars during small physics steps while retaining the existing exact collision checks, following rules and signals.
+- 🎚️ **Adaptive resolution recovery:** scale drops under sustained pressure and recovers gradually when frame rates stabilize. Menus and the full map do not influence adaptation.
+- 🧠 **GPU cache management:** stale static meshes and sign textures are released; the renderer avoids unnecessary canvas resizing and limits its internal pixel budget.
+- 🏎️ **Find My Car:** the map highlights your saved Vortex GT; the My car button centers on it and pins a road route when it is far away. Existing saves without a starter do not get overwritten.
+- 🗺️ **Efficient full map:** the game pauses its 3D rendering while the full map is open.
+- 📊 **Optional debug HUD (F2):** view FPS, adaptive scale, submitted chunk draws and streamed static mesh memory.
+- 🎮 All earlier features remain included, including the new starter supercar, original weather, advanced graphics and Hindi dialogue.
+
+<details>
+<summary>📜 Previous updates (v2.4 Beta — Advanced Realism)</summary>
+
+- 🏎️ **Your own supercar:** a free red Vortex GT waits beside the player when starting a new game. Full fuel and condition, with ₹20,000 cash unchanged. Its parked position and condition are saved; older saves are not overwritten.
+- ✨ **Clearcoat and metallic flakes:** layered vehicle paint, subtle close-up sparkle and glossy Fresnel highlights.
+- 🪞 **Dynamic reflections:** existing mirrored lake and road reflections, plus position-dependent HDR environment lighting with approximate nearby building silhouettes.
+- 🧱 **Parallax occlusion:** near-field relief on asphalt, paving, brick and shutter textures, derived from the procedural color atlas.
+- 🌳 **Procedural detail:** roof parapets, vents, solar panel details, translucent/backlit moving foliage.
+- 🌑 **Two shadow ranges:** Ultra uses nested near/far directional depth maps with soft transition; High uses a single map and lower settings retain simpler shadows.
+- 💧 **Ripple effects:** animated rain impact rings and boat wakes on the park lake.
+- 💨 **Smoke and atmosphere:** layered sprite-density smoke, depth-aware heat shimmer and subtle screen-space sun shafts.
+- 🎥 **Object motion blur:** nearby rigid vehicle and pedestrian meshes contribute to a separate velocity pass on supported desktop High/Ultra, with depth rejection. Turn motion off in advanced graphics settings.
+- 📱 **Performance:** costly additions are bounded or skipped on lower/mobile presets; existing light snow remains. No external assets or services.
+
+</details>
+
+<details>
+<summary>📜 Previous updates (v2.3 Beta — Cinematic Realism & Monsoon)</summary>
+
+- 🌅 **Cinematic sky:** warm evening highlights, pink-tinted clouds, cooler shadow tones and sky-matched procedural environment reflections.
+- 🌳 **Directional soft shadows:** compatible desktop High/Ultra supports real depth shadow mapping; lighter projected/contact shadows are used as fallbacks.
+- 🌊 **Green Belt lake:** a freshwater park lake with animated ripples and Fresnel reflections. High/Ultra desktop renders the mirrored surroundings when nearby; lower settings and mobile use environment reflections.
+- 💡 **Headlight shafts:** tapered, depth-tested light beams in rain and evening haze, alongside existing ground glow.
+- 🎞️ **Filmic finishing:** subtle vignette, fine film grain and restrained warm-highlight/cool-shadow grading.
+- 🚘 **Driving motion blur:** depth-reprojected camera motion on compatible desktop High/Ultra settings, with a protected focus region around the player's vehicle. Toggle in advanced graphics settings.
+- 🌧️ **Monsoon atmosphere:** ground rain splashes, drifting mist, palm movement, sparse distant lightning and umbrellas on some pedestrians.
+- 💡 **Living nights:** nearby streetlights illuminate road surfaces, vehicles and people; storefront signs and lamps appear in supported reflections.
+- 🌊 **Lakeside life:** shoreline foam, fishing boats, benches, seated pedestrians, a chai stall and a balloon seller.
+- ❄️ **Occasional light snowfall:** gently drifting flakes for 70–120 seconds, after cloudy weather. Snow disappears at ground contact; buildings, roads, trees and vehicles keep their original materials. No ice, frozen lake or city-wide snow coverage. Weather effects can be disabled in graphics settings.
+
+</details>
+
+<details>
+<summary>📜 Previous updates (v2.2 Beta — Open World, Fuel & Navigation)</summary>
+
+### Open World & Realism
 
 - 🗺️ **3.2× larger world bounds:** nine new districts, connected roads, markets, villages, farmland, industrial area, a railway crossing and a raised road bridge.
 - 🌆 **Sunehri City:** luxury high-rise district, glass towers, wide boulevards and new missions.
@@ -32,6 +79,15 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 - 🎥 **Camera and performance:** smoother follow camera, speed-sensitive field of view, cinematic view, proximity traffic, chunk streaming, geometry batching and GPU instancing where supported.
 - ⚙️ **Custom graphics:** Auto, Low, Medium, High and Ultra with saved preferences and advanced settings.
 
+### Fuel, traffic & navigation update
+
+- ⛽ **Longer trips:** petrol and electric battery use is approximately 22–29× slower than before; no energy drain while stationary.
+- 🔋 **Refill and recharge:** nine dedicated fuel/EV locations, plus the garage and showroom. Green map pins mark service points. Stop and press Q (or tap the refill button); pay virtual cash or UPI to restore 100%. When empty, a roadside refill popup appears. Tows take you to the nearest accessible dedicated fuel/EV station.
+- 🚗 **Busier streets:** nearby traffic is replenished around the player, with more cars, buses, trucks, scooters, bikes and e-rickshaws; density scales for mobile and graphics settings.
+- 🏍️ **Original two-wheelers:** Classic 350, City Commuter and Street Sport motorcycles; Volt Urban and Volt Max EV scooters. Different silhouettes, tanks/fairings, lights, mirrors, wheels and seats.
+- 🍵 **Food and drinks:** walk up to a vendor and use the Buy food / drinks button or E/B; select an item, pay and gain stamina immediately.
+- 📍 **Navigation:** click/tap the full map to set a destination. The purple route follows connected roads and reroutes while moving. The minimap rotates with your heading, keeping the player arrow pointing up. Clear pin to stop navigation.
+
 ### Rendering upgrades
 
 - 🎨 **PBR materials:** metallic/roughness Cook–Torrance shading, normal maps and improved glass, paint, metal and asphalt.
@@ -41,6 +97,8 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 - 🌑 **Soft shadows:** feathered contact shadows on vehicles and pedestrians, plus the existing baked building shadows.
 - 💨 **Particle effects:** world-space rain, dust, and damaged-vehicle smoke with adaptive limits.
 - 🎞️ **Color grading:** warmer sunset colors, richer contrast and subtle saturation.
+
+</details>
 
 <details>
 <summary>📜 Previous updates (v2.1, v2.0.1, v2.0 & v1.9)</summary>
@@ -111,7 +169,7 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 | **P / V** | Open map / cycle four camera views |
 | **H** | Horn |
 | **J / Left mouse click** | Punch on foot |
-| **C / Q / R** | Outfit / refill or charge / repair |
+| **C / Q / R / T** | Outfit / refill or charge / repair / tow stranded vehicle |
 | **Esc** | Pause |
 
 ### 📱 Mobile
@@ -122,7 +180,7 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 
 ## ⚙️ Graphics settings
 
-Choose **Auto** for adaptive performance, or **Low / Medium / High / Ultra** to set your preferred quality. Advanced controls change render resolution, texture detail, shadows, reflections, view distance, population, vegetation, anti-aliasing, post-processing, weather and FPS limit. Supported desktop settings enable wet-road planar reflections; mobile uses lightweight environment reflections. For integrated graphics, start with Auto or Medium and a 30 FPS cap. Actual frame rate depends on hardware. These are original procedural visuals with arcade physics, not a photorealistic GTA V replica. See [TESTING.md](TESTING.md) for verification and limitations.
+Choose **Auto** for adaptive performance, or **Low / Medium / High / Ultra** to set your preferred quality. Advanced controls change render resolution, texture detail, shadows, reflections, view distance, population, vegetation, anti-aliasing, post-processing, optional driving motion blur, weather and FPS limit. Supported desktop settings enable wet-road planar reflections; mobile uses lightweight environment reflections. For integrated graphics, start with Auto or Medium and a 30 FPS cap. Actual frame rate depends on hardware. These are original procedural visuals with arcade physics, not a photorealistic GTA V replica. See [TESTING.md](TESTING.md) for verification and limitations.
 
 ## 💾 Your progress
 

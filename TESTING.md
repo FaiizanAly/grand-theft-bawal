@@ -123,3 +123,50 @@ Manual regression: start a new game or load an existing save; open map, zoom and
 **Still needs real-browser testing:** play on the Acer Aspire Iris Xe/8 GB in Auto/Medium/High, recording actual FPS after warmup in Senthal, Sunehri City, at the fair and in rain. Test touch, landscape rotation, sound and memory on Android and iOS. Check turn queues, congestion/recovery, bridge and railway passage, every mission and local save import. Browser rendering appearance and audio playback cannot be certified by mocks.
 
 **Known limits:** procedural art remains stylized; no licensed car assets, full skeletal skinning, true full-scene dynamic shadows, full ray-marched volumetric fog or fully realistic rigid-body suspension. Bridge is a terrain-height approximation, not a multi-level navigation system. Traffic AI can still congest or behave imperfectly at complex intersections; police chase behavior is separate. Chunk streaming limits GPU uploads; packed static geometry is still resident in CPU memory. Planar reflections are conditional and disabled on mobile. The 30/60 FPS numbers are goals/caps, not proven performance. 
+
+
+## v2.2 Beta — fuel & navigation regression
+
+Three mock environments passed again (desktop, mobile and no shader derivative extension). Verified:
+- 1,000 world units consumed exactly 6% car fuel, 4% EV charge and 8% bus/truck fuel; zero distance did not drain energy.
+- Empty tank dialog, roadside charge, cash deduction, full refill, tow to a dedicated station with no automatic fuel, UPI deduction, full charge, modal cancellation/no repeated auto-popup.
+- Nine dedicated stations (eight newly generated plus the existing highway station).
+- Food purchase debited cash and increased stamina, clearing exhaustion.
+- All five new motorcycle/scooter variants produced finite geometry and two wheel meshes each.
+- Traffic replenishment reached 28 nearby AI vehicles desktop and 20 mobile in the sampled Senthal runs; numbers vary by location, device setting and traffic congestion.
+- Navigation graph had 141 nodes; a Senthal-to-Sunehri City route used 15 waypoints. Pin saved and restored, route cleared, minimap render exercised via mock.
+- Latest browser UI, physical FPS, audio and touch behavior still require real-device testing. Local browser speech support remains device-dependent. Map routing is approximate, uses road centerlines and is not lane-level GPS.
+
+
+## v2.3 Beta — cinematic rendering regression
+
+- All seven captured shader programs compiled and linked on real Mesa OpenGL ES 2 (including material, sky, shadow, post-processing, particles and headlight shafts).
+- All three mock regression runs passed: Desktop with derivatives and depth texture, mobile without depth texture, and desktop without derivative support. Includes the v2.2 banking, refill/tow, food purchase, vehicle mesh, GPS pin and mission saves.
+- New checks: lake collision perimeter and accessible shore; freshwater mirror enabled on supported desktop in clear weather, disabled on mobile/low; long shadow geometry and headlight shaft geometry finite; matrix inverse multiplication within 0.003 identity tolerance; post depth attachment, motion strength on supported desktop, fallback and low-preset bypass.
+- World contains 430 static chunks and approximately 343 new lots; retained original traffic and service locations. No snow state exists.
+- Chromium executable was unavailable in this workspace (wrapper exists but binary missing); real WebGL browser appearance, actual GPU frame rate and mobile input/audio remain unverified. This does not claim photorealism, individually accurate object velocities or full volumetric light transport. Motion blur and reflected scene use bounded performance-oriented approximations.
+
+
+## v2.3 Beta — Monsoon and light snowfall regression
+
+- Shadow-map allocation and desktop gating, low fallback, local point-light geometry, lightning, splash conversion, umbrella geometry, seated NPC mesh, lakeside boats and visitors, palm material and chai stall covered by smoke tests.
+- Separate snowfall state, duration, bounded lightweight falling particles, no rain spawn during stable snowfall, save/restore and weather-off behavior covered by smoke tests. There is no accumulating snow terrain or ice material.
+- No reference photo was attached; the original GTB town and lake were retained. The sea/coastal layout was not recreated. No real-browser screenshot comparison or verified real-device FPS is available.
+
+Results: all three mock configurations passed; sampled snowfall particle counts were 78, 41 and 82 (desktop, mobile, desktop fallback). All eight captured GLSL programs compiled and linked in Mesa GLES2. Sample warmed desktop mock CPU frame times: 138, 81, 110, 96, 74 and 63 ms; not browser GPU FPS. World: 475 chunks, about 53 MiB packed meshes. 
+
+## v2.4 Beta — Advanced realism and starter supercar
+
+- Three smoke-test configurations passed: desktop material/instancing/depth support, mobile fallback, desktop without derivatives/depth support. The starter Vortex GT is the nearest vehicle at the new spawn; entering it leaves the starting cash and wanted level unchanged. Driving and parked save/restore each retain exactly one starter car.
+- Tested Ultra's second depth target and finite shadow matrix, High/Low gating, actual local building-height skyline bins, rigid object transform history and the shared-depth velocity framebuffer path including graphics-motion-off behavior.
+- Nine captured GLSL programs compiled and linked on Mesa GLES2. Reproduce with `GTB_SHADER_DUMP=/tmp/gtb-shaders.json node tools/smoke-test.cjs` and `python tools/check-shaders.py /tmp/gtb-shaders.json` on a Linux Mesa/EGL system.
+- Sample CPU-only mock: warmed desktop frames 110, 55, 46, 75, 44, 73 ms; 120,537 static triangles at the sampled desktop spawn and 75,651 mobile. These are mock CPU costs, not physical device FPS measurements. Real-browser rendering, motion quality, visual comparison and GPU performance remain unverified.
+- Scope: height inferred from atlas luminance; nested local shadow ranges instead of full frustum cascades; local skyline is approximate (not an actual 360-degree scene capture); analytic ripple and wake equations; layered particle smoke rather than full volume simulation; rigid body-only motion with nearby intact NPCs/vehicles, not deforming mesh or wheel velocities. Existing gameplay and save regression checks pass.
+
+## v2.5 Beta — Performance and 70% energy reduction
+
+- Full desktop, mobile and derivative-free smoke test configurations cover exact collision/following equivalence for 80 vehicles, conservative AABB culling, adaptive decrease/recovery and idle-window rejection, starter-car locator/pin and full-map rendering suspension. Nine captured shaders compile/link through Mesa GLES2.
+- Representative static scene submissions at the original spawn: 82,867 triangles desktop and 56,907 mobile, compared with v2.4's sampled 120,537 and 75,651 respectively. These are mock render submission counts (about 31%/25% fewer), not actual GPU FPS or guaranteed performance gains.
+- Spatial grid candidates were approximately 2–3% of full scans in the sampled queries; exact collision and traffic following match the full scan results. This is a query candidate count, not an overall game speed measurement.
+- Tested 1,000 world units of travel from full charge/tank: car 98.2%, EV 98.8%, heavy 97.6%, bike 98.65%; zero-distance consumption unchanged. All rates are 30% of v2.4, or 70% less usage per equal distance. Empty-tank roadside refill, tow, cash/UPI and service tests retained.
+- Real device FPS, visual quality, WebGL rendering and audio are not verified on physical Iris Xe or mobile hardware. The cache budgets are soft accounting for streamed static meshes only.
