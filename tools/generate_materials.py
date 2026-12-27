@@ -36,7 +36,22 @@ for _ in range(13):
     x,y=R.randrange(N),R.randrange(N); w,h=R.randint(22,100),R.randint(12,70)
     d.polygon([(x,y),(x+w,y-6),(x+w+8,y+h),(x-5,y+h+3)],fill=(103,103,101))
 specks(im,23000,[(89,88,85),(165,163,155),(118,116,112),(190,185,174)],(1,1,2,3))
-im=stain(im,18,(69,64,58));cracks(im,13,(67,65,63));tiles.append((im,r,.85))
+im=stain(im,18,(69,64,58));cracks(im,13,(67,65,63))
+# irregular potholes, broken bitumen rims and faint parallel rubber deposits
+d=ImageDraw.Draw(im)
+for _ in range(9):
+    x,y=R.randrange(25,N-25),R.randrange(25,N-25);w,h=R.randint(9,25),R.randint(5,15)
+    pts=[(x+int(np.cos(i*np.pi/5)*w*R.uniform(.7,1.2)),y+int(np.sin(i*np.pi/5)*h*R.uniform(.75,1.2))) for i in range(10)]
+    d.polygon(pts,fill=(91,88,83),outline=(147,141,131),width=2)
+    d.ellipse((x-w//2,y-h//2,x+w//2,y+h//2),fill=(68,67,64))
+    for _ in range(24):
+        px,py=x+R.randint(-w,w),y+R.randint(-h,h);d.point((px,py),fill=R.choice([(116,111,104),(92,90,87),(154,148,137)]))
+rubber=Image.new('RGBA',(N,N));rd=ImageDraw.Draw(rubber)
+for _ in range(4):
+    x,y=R.randrange(N),R.randrange(N)
+    for off in (0,28):rd.line((x+off,y,x+off+R.randint(-9,9),y+R.randint(50,160)),fill=(43,43,41,48),width=R.randint(5,10))
+im=Image.alpha_composite(im.convert('RGBA'),rubber.filter(ImageFilter.GaussianBlur(3.0))).convert('RGB')
+tiles.append((im,r,.9))
 # 1 Plaster – chalk, patches, dampness, hairline cracks and exposed mortar.
 im,r=rgb((183,181,174),65,.94);im=stain(im,30,(87,77,61));d=ImageDraw.Draw(im)
 for _ in range(85):

@@ -100,3 +100,26 @@ Manual regression: start a new game or load an existing save; open map, zoom and
 - Three separate vehicle impacts permanently defeat the NPC in the session, while continuous overlap counts only once. Tested repeated overlap and recovery prevention.
 - Desktop left-click punch, existing punch action, and earlier ATM, UPI, police, weather, voice, camera, map and graphics smoke tests passed.
 - Physical mobile device and Intel Iris Xe performance still require real-device testing.
+
+## v2.2 — Advanced graphics
+
+- JavaScript syntax validated. All five GLES 2.0 shader programs compiled and linked against Mesa EGL.
+- Mocked desktop, mobile, and no-derivatives fallback checks passed: HDR radiance update, planar reflection gating, particle bounds, soft-shadow geometry, existing wallet/ATM/world initialization and save restore.
+- Actual Chromium rendering could not be tested because the local Chromium executable is missing. Real-device visual quality and FPS are not verified.
+- Desktop HD enables planar reflections during rain; mobile and adaptive lower-quality modes use lightweight fallback lighting/reflections instead.
+
+## v2.2 Beta — complete open-world update
+
+**Test environment:** Node.js 24 with mocked DOM, WebGL, canvas, storage and audio; Mesa OpenGL ES 2 shader compilation. These are not measurements on Intel Iris Xe, Android or iOS.
+
+- JavaScript syntax checks passed for game, world expansion and Mela scripts.
+- All six captured GLSL programs compiled and linked on actual Mesa GLES2.
+- Three mock runs passed: desktop with material/instancing support, mobile without instancing, desktop without derivative extension. Checked world and vehicle mesh finiteness, graphics presets/fallbacks, wet-road reflection gating, chunk uploads/eviction, new district spawns, road lane rules and red-signal braking, bridge height and rail gate, Mela ticket charge/exit and save, ATM withdrawal/deposit, Sunehri City mission payout, three separate collision hits, cash collection and save reload.
+- Generated 427 static chunks; 347 additional lots, 30 added road sections, 59 added signal junctions, 25 added shops, three added services and 34 total jobs in these tests.
+- Sample spawn draw: 35 static GPU chunks and 119,985 submitted static triangles on desktop High; 23 chunks and 75,185 triangles on the mobile path. Packed CPU static meshes used about 52–53 MiB. These counts vary with procedural generation and viewpoint.
+- Mock first-frame CPU times: desktop High 608 ms, mobile High 265 ms, desktop fallback 412 ms. Six subsequent desktop mock frames took 230, 169, 78, 100, 45 and 44 ms. These include VM/JavaScript and mock overhead, not GPU work; they demonstrate remaining CPU optimization opportunities, not real browser FPS. Stable 30 FPS has **not** been demonstrated.
+- Run the deterministic checks with `node tools/smoke-test.cjs` from the game directory (world appearance/population can vary). No npm install required.
+
+**Still needs real-browser testing:** play on the Acer Aspire Iris Xe/8 GB in Auto/Medium/High, recording actual FPS after warmup in Senthal, Sunehri City, at the fair and in rain. Test touch, landscape rotation, sound and memory on Android and iOS. Check turn queues, congestion/recovery, bridge and railway passage, every mission and local save import. Browser rendering appearance and audio playback cannot be certified by mocks.
+
+**Known limits:** procedural art remains stylized; no licensed car assets, full skeletal skinning, true full-scene dynamic shadows, full ray-marched volumetric fog or fully realistic rigid-body suspension. Bridge is a terrain-height approximation, not a multi-level navigation system. Traffic AI can still congest or behave imperfectly at complex intersections; police chase behavior is separate. Chunk streaming limits GPU uploads; packed static geometry is still resident in CPU memory. Planar reflections are conditional and disabled on mobile. The 30/60 FPS numbers are goals/caps, not proven performance. 

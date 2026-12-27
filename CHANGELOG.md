@@ -155,3 +155,23 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Three distinct vehicle impacts defeat an NPC non-graphically for the session. Continuous overlap does not count repeatedly.
 - Left-click punches on foot; J and mobile Punch remain supported.
 - Current update shown directly in README, with previous releases collapsed.
+
+## v2.2 — Advanced graphics
+
+- Physically based metallic/roughness shading and procedural RGBM HDR radiance map.
+- Low-resolution geometry-based planar wet-road reflections in desktop HD; fallbacks for other settings.
+- Height-dependent analytic fog and forward scattering, soft radial contact shadows, and cinematic grading.
+- Bounded world-space rain, dust and smoke particle system.
+- Preserves gameplay, save format, Hindi voices and previous features.
+
+
+### v2.2 Beta — Complete open-world realism update (same release)
+
+- Expanded bounds from about 500 × 700 to 1120 × 1008 world units (3.23× bounding area). Nine new districts, 347 additional lots, 30 added road sections, 59 added signal junctions, 25 new shops and three service stations. Connected Sunehri City skyline, residential/industrial/rural areas, railway gate and raised road section.
+- Original SUV, sedan, hatchback and supercar silhouettes; 16 paint colors, modeled interiors, glass, brake/reverse/turn lamps, animated wheels, vehicle-specific handling, suspension and skid feedback. No licensed vehicle meshes or names.
+- Ordinary AI traffic uses left-hand travel with signal braking and advance turn indicators; deliberate wrong-side/signal violations removed. AI navigation remains arcade-style.
+- Senthal Mela: three animated, interactive, ticketed rides, food and clothing stalls; virtual payments and position-safe ride saving.
+- Procedural asphalt damage, weathering, refined material lighting, anti-aliasing/post-processing, vehicle and character appearance/animation, camera transitions and speed-based FOV.
+- Spatial collision index, lazy GPU world chunks and sign textures, distance-based vegetation and population, cached vehicle/character geometry, instancing with fallback.
+- Auto/Low/Medium/High/Ultra presets, custom settings, adaptive resolution and saved graphics options. Existing gameplay, offline audio, banking, missions, cash drops and save system retained.
+- Beta scope: simplified navigation/physics, baked and contact shadows rather than a full dynamic shadow-map system, analytic fog rather than ray-marched volumetrics. See TESTING.md for measured mock costs and unverified real-device behavior.
