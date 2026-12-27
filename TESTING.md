@@ -75,3 +75,7 @@ Manual regression: start a new game or load an existing save; open map, zoom and
 - Desktop, mobile and derivative-free fallback mocked frame tests passed with Potato, Low, Medium and HD; save/apply, minimap open and zoom, camera pitch, recorded Hindi player dialogue, all six vehicles, player model and night lamp/glow generation.
 - Embedded atlas image dimensions and README-linked local assets verified; original bundled voice script unchanged from v1.8.
 - Actual visual output, FPS on physical Intel Iris Xe/mobile devices and GitHub SVG animation playback require manual testing. New reflections are analytical approximations; lighting is not ray traced.
+
+## v1.9.1 — Starting balance
+
+- Node syntax passed; mocked desktop/mobile and fallback tests confirm fresh balance of ₹20,000, New Game reset to ₹20,000, and restored balances of ₹0 and ₹4,525 remain unchanged. Existing gameplay/frame tests passed.

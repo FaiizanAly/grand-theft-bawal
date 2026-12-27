@@ -103,6 +103,10 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Reduced texture noise, stronger glass reflections and facade detail. Static geometry in spatial chunks, nearby rendering, mobile Low/30 FPS default and capped render resolution. Graphics remain stylized low-poly; actual frame rate varies by device.
 - No extra services or paid dependencies. Native-device browser performance and touch/audio behavior need real-device testing.
 
+## v1.9.1 — Starting balance
+
+- Start a new game with ₹20,000 in in-game rupees. New Game resets to the same amount; loading existing progress preserves the saved balance, even zero.
+
 ## v1.9 — Realistic visual update
 
 - Two 2048 × 1024 deterministic atlases for color and packed normal/roughness; HD uses bump shading, Medium uses the color atlas, Low/Potato skip material shading.

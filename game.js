@@ -779,9 +779,9 @@ function setupMobile(){
  window.addEventListener('resize',updateOrientation);window.addEventListener('orientationchange',()=>setTimeout(updateOrientation,80));window.addEventListener('blur',resetTouch);document.addEventListener('contextmenu',e=>{if(active)e.preventDefault()});updateOrientation()
 }
 // Local progress uses browser storage only. No login or server.
-const saveKey='gtb-v03-progress';
+const saveKey='gtb-v03-progress',startingMoney=20000;
 const outfits=[{name:'Classic',shirt:'#d19d43',pants:'#34454b'},{name:'Black & Denim',shirt:'#34383f',pants:'#476d8c'},{name:'Desi Kurta',shirt:'#e6d8bd',pants:'#a59b87'},{name:'Streetwear',shirt:'#9b423e',pants:'#262e35'},{name:'Green Casual',shirt:'#5f9274',pants:'#c6b595'}];let outfit=0,ownedOutfits=[0];
-let ownedVehicles=[],money=0,completed=0,wanted=0,police=null,lastCrime=-100,caughtFor=0,evadeFor=0,job=null,jobStage=0;
+let ownedVehicles=[],money=startingMoney,completed=0,wanted=0,police=null,lastCrime=-100,caughtFor=0,evadeFor=0,job=null,jobStage=0;
 const baseJob={x:-136,z:-386,name:'Faizan Enterprises'};const oldBaseJob={x:22,z:26,name:'Garage'};
 const jobs=[
  {title:'Chai Pe Charcha',description:'Collect chai from the bazaar, then deliver it to the station.',pickup:{x:-42,z:-11,name:'Chai stall'},drop:{x:45,z:-11,name:'Railway station'},reward:120,pickupLine:'भैया, चाय गरम है, गाड़ी धीरे चलाना!'},
@@ -914,8 +914,8 @@ function updatePolice(dt){
  if(caughtFor>2.5){openPoliceStop(false)}
  else if(evadeFor>12){clearWanted();notice('Wanted level cleared!')}
 }
-$('reset').hidden=completed===0&&money===0;
-$('reset').onclick=()=>{if(typeof window.confirm==='function'&&!window.confirm('Reset your saved GTB progress?'))return;stopOpen=false;$('policeStop').hidden=true;clearWanted();money=0;completed=0;outfit=0;ownedOutfits=[0];stamina=100;health=100;exhausted=false;job=null;jobStage=0;ownedVehicles=[];for(let i=cars.length-1;i>=0;i--)if(cars[i].purchased)cars.splice(i,1);respawn();gameHour=16.4;weather='Clear';cameraMode=0;persist();$('reset').hidden=true;saveStatus('New game ready.');$('start').firstChild.textContent='START GAME ';notice('New game ready')};
+$('reset').hidden=completed===0&&money===startingMoney;
+$('reset').onclick=()=>{if(typeof window.confirm==='function'&&!window.confirm('Reset your saved GTB progress?'))return;stopOpen=false;$('policeStop').hidden=true;clearWanted();money=startingMoney;completed=0;outfit=0;ownedOutfits=[0];stamina=100;health=100;exhausted=false;job=null;jobStage=0;ownedVehicles=[];for(let i=cars.length-1;i>=0;i--)if(cars[i].purchased)cars.splice(i,1);respawn();gameHour=16.4;weather='Clear';cameraMode=0;persist();$('reset').hidden=true;saveStatus('New game ready.');$('start').firstChild.textContent='START GAME ';notice('New game ready')};
 // One game day takes about four minutes, weather changes randomly.
 let gameHour=16.4,goldenHour=.65,sunDir=[-.81,.38,.34],weather='Clear',weatherAt=rand(35,60),daylight=1,skyColor=[.72,.80,.77],worldLight=[1,1,1],lastWeatherLabel='';
 function updateWeather(dt){gameHour=(gameHour+dt*.10)%24;if(clock>weatherAt){weatherAt=clock+rand(30,55);weather=pick(['Clear','Cloudy','Rain']);notice(weather==='Rain'?'Baarish shuru! Drive carefully.':weather==='Cloudy'?'Clouds over Bawal Nagar':'The sky is clearing')}

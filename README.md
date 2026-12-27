@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v1.9 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v1.9.1 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,7 +20,11 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v1.9 Beta?
+## ✨ What's new in v1.9.1 Beta?
+
+- 💰 **₹20,000 starting balance:** Every new game starts with ₹20,000 in virtual cash for shopping, vehicle service, challans and other expenses. Existing saves keep their saved balance.
+
+### Visual improvements from v1.9
 
 - 🛣️ **Sharper textures:** 2048 × 1024 procedural road, wall, brick, grass and metal textures, plus surface bump and roughness detail in HD.
 - 🌅 **Improved atmosphere:** warm sunlight, world-facing clouds, sunset, nighttime and softer distance haze.
