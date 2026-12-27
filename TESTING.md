@@ -93,3 +93,10 @@ Manual regression: start a new game or load an existing save; open map, zoom and
 
 - Simulated desktop/mobile and derivative-free fallback tests passed: 120 active seconds advance one in-game hour; weather does not change before its schedule; clear transitions to cloudy; rain transitions to cloudy; visual fade values interpolate; weather timer and visual values survive save/load.
 - Existing ATM, UPI, patrol, wanted, audio, map, camera and frame tests passed. Real-device visual transitions remain manual checks.
+
+## v2.1 — Street combat and cash
+- Automated syntax check: passed.
+- Mocked desktop, mobile and WebGL fallback: passed cash mesh generation, one cash drop per NPC, on-foot collection, no in-vehicle collection, and persistent wallet updates.
+- Three separate vehicle impacts permanently defeat the NPC in the session, while continuous overlap counts only once. Tested repeated overlap and recovery prevention.
+- Desktop left-click punch, existing punch action, and earlier ATM, UPI, police, weather, voice, camera, map and graphics smoke tests passed.
+- Physical mobile device and Intel Iris Xe performance still require real-device testing.

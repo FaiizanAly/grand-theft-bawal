@@ -148,3 +148,10 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - 32 new recorded Hindi lines added to the previous 26, for 58 MP3 clips; many more scripted lines use installed Hindi browser speech synthesis (otherwise subtitles). Six independent positional recording channels plus foreground dialogue using Web Audio with a compressor and pre-decoding. MP3 replaces earlier Ogg clips for mobile compatibility. Native-device TTS availability remains browser dependent; actual Hindi pronunciation and playback on a phone require testing.
 - HD mobile default, device pixel ratio-aware resolution with adaptive scaling, sharper sign textures/mipmaps, nearby rendering limits. New town layout is seeded. Actual phone and Iris Xe frame rate are not measured.
 - Original map reference: https://maps.app.goo.gl/VmjNiPA5UUPXpzuy5 (observed general town shape). The fictional game is not affiliated with Google Maps, GTA, or real public institutions.
+
+## v2.1 — Street combat and cash drops
+
+- NPCs may drop ₹10–₹150 in virtual cash; one drop per NPC, collected on foot.
+- Three distinct vehicle impacts defeat an NPC non-graphically for the session. Continuous overlap does not count repeatedly.
+- Left-click punches on foot; J and mobile Punch remain supported.
+- Current update shown directly in README, with previous releases collapsed.

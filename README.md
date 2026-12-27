@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v2.0.1 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v2.1 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,7 +20,16 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v2.0.1 Beta?
+## ✨ What's new in v2.1 Beta?
+
+- 💵 **NPC cash drops:** NPCs can drop random virtual cash when hit. Walk over the money to collect it; collected cash is saved automatically.
+- 🚘 **Three-hit vehicle impacts:** Distinct vehicle strikes count toward a permanent non-graphic NPC defeat for the current session.
+- 👊 **Mouse combat:** Left-click to punch while walking, or use J. Mobile players can use the existing Punch button.
+
+<details>
+<summary>📜 Previous updates (v2.0.1, v2.0 & v1.9)</summary>
+
+### Weather and time improvements from v2.0.1
 
 - 🕰️ **Slower time:** A full in-game day now lasts 48 minutes of active play (one game hour equals two real minutes).
 - 🌦️ **Natural weather:** Clear skies last 6–10 minutes, cloudy conditions 4–6 minutes, and rain 2–4 minutes. Clouds, rain, fog, road wetness and lighting fade smoothly instead of changing instantly. Weather progress is saved.
@@ -45,6 +54,8 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 - 📱 **Adaptive graphics:** HD is the default; Medium, Low and Potato remain available for slower devices.
 
 > Graphics are original and stylized, not a photorealistic replica. Actual FPS depends on your device and browser.
+
+</details>
 
 ## 🗺️ What can you do?
 
@@ -75,7 +86,8 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 | **K** | Direct ATM interaction |
 | **G / B** | Talk / browse nearby shops |
 | **P / V** | Open map / change camera |
-| **H / J** | Horn / punch |
+| **H** | Horn |
+| **J / Left mouse click** | Punch on foot |
 | **C / Q / R** | Outfit / refill or charge / repair |
 | **Esc** | Pause |
 
