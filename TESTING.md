@@ -183,3 +183,12 @@ Results: all three mock configurations passed; sampled snowfall particle counts 
 - Aspect-preserving texture layout, measured width fitting, 2048×256 showroom sign texture, distance LOD, extended sign distance, and GPU cache release verified in smoke tests.
 - The mock suite checks texture cache budget in desktop, mobile, and WebGL derivative-disabled modes. Updated sign shader compiled with the existing GLES2 program suite.
 - Real-device visual legibility and FPS remain unmeasured; perceived readability still depends on the board's screen-space size, distance, weather and render resolution.
+
+## v2.9 Beta — Living streets and railways
+- Three automated profiles passed: desktop with extensions, mobile configuration, and desktop without derivative/instancing support. All nine shader programs compiled and linked in Mesa EGL/GLES2.
+- New checks: deterministic counts (170 facade details, 460 drain segments, 118 patches, 147 newly shaped trees, 27 railway props and 22 street props), separate streamed detail chunks, finite three rail meshes, crossing protection sampled every 0.1 seconds through the entire 70-second timetable, station waiting passengers, pickup/van mesh generation, collision ray clipping, first-person camera, weather types/save round-trip, and graphics presets.
+- Existing tests continue to cover gameplay, car collision/traffic, missions, spending/ATM, fuel, starter vehicle, navigation, Hindi mix, and WebGL fallbacks.
+- Representative first mock frame: 100,562 static triangles desktop, 72,268 mobile; packed CPU geometry approximately 58 MiB in 506 chunks. The previous v2.8 mock submitted 82,867 and 56,907 static triangles respectively. This is a visual-detail cost, not an FPS improvement. New fine facade chunks are range-limited.
+- Observed desktop warmed **CPU-only mocked** frame times: 175, 75, 81, 83, 65, 73 ms, which include simulation and mesh construction but not actual browser GPU rendering. These are not player-device FPS measurements.
+- Real interactive browser screenshot, hardware FPS, and subjective visual/audio validation remain unavailable because the workspace's Chromium executable is missing. No 30/60 FPS promise is made. Verify on Iris Xe and mobile, and use Very Low/Low if required.
+- Known limits: generated asset meshes and procedural articulated poses, not complete skeletal humanoid rigs or photorealistic asset packs. Rail shuttle follows the original short straight track, not a citywide route. Sign names, existing gameplay, original maps and save format retained.

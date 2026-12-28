@@ -143,8 +143,6 @@ function buildCrossings(){
  for(let x=-274;x<-146;x+=2.2)b(x,.057,340,.25,.10,3.2,'#786c5b');for(let z of [339,341])b(-210,.11,z,128,.10,.10,'#666c6b');
  for(let z of [331,349]){for(let side of [-1,1])b(-208+side*7.9,1.2,z,.14,2.4,.14,'#656a63');sign(-197,2.5,z,5,.8,['RAILWAY CROSSING'],'#9c5848')}
 }
-function railClosed(){let t=clock%70;return t>=24&&t<39}
+function railClosed(){return realismRailState().closed}
 function railBlocked(x,z){return railClosed()&&Math.abs(x+208)<9&&Math.abs(z-340)<5}
-function drawRailway(a,lamps){if(Math.hypot(player.x+208,player.z-340)>135)return;let closed=railClosed(),t=clock%70;for(let z of [331,349]){let side=z===331?-1:1;box(a,-208+side*7.9,1.46,z,.28,.22,.15,closed?'#d74535':'#47654e');if(closed){for(let i=0;i<9;i++)box(a,-208+side*(7.9-i*1.72),1.0,z,1.74,.12,.13,i%2?'#e2d9c6':'#b2493e');box(lamps,-208+side*7.9,1.46,z,.21,.19,.17,'#ef5040')}else box(a,-208+side*7.9,2.5,z,.12,3.0,.13,'#b7b2a0')}
- if(t>=27&&t<37){let x=-288+(t-27)*15;for(let i=0;i<3;i++){let xx=x-i*13;box(a,xx,1.45,340,12,2.55,2.65,i===0?'#476c79':'#b9ab84');box(a,xx,2.65,340,12.1,.18,2.77,'#616f70');for(let j=-4;j<=4;j+=2)for(let side of [-1,1])box(a,xx+j,1.85,340+side*1.34,1.35,.65,.045,'#526d78');}}
-}
+function drawRailway(a,lamps){drawRealismRailway(a,lamps)}

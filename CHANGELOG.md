@@ -250,3 +250,14 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - All existing boards use measured, bold text, subtle contrast outlines and power-of-two textures up to 2048px, including Faizan Enterprises, shops, route signs and mela signs.
 - Extended sign drawing distances, weather-dependent fog, improved night readability, trilinear mipmaps and optional up-to-8x anisotropy. Mobile and desktop use distance-dependent texture detail and bounded texture caches (20/32 MiB).
 - GitHub README now keeps all earlier version details inside one collapsed version-history section; the current version remains visible.
+
+## v2.9 Beta — Living Streets & Railways
+- Added realism.js with original architectural and vegetation geometry, railroad models and camera collision helper. Existing city and custom locations remain in place.
+- 170 detailed Senthal facades, 460 road-edge drain segments, 118 surface patch markings, tapered branch and leaf-cluster trees, additional utility poles and suspended wires. Added fine facade detail chunk tier with distance-based draw/prefetch filtering.
+- Upgraded existing Kisan Mandi railway crossing to an animated three-vehicle rail shuttle with station dwell, smooth acceleration/braking, passenger/freight variants, rotating wheel meshes, ballast, shelter, catenary, seating, gates, safety lights and distance-attenuated train/bell sound.
+- Original pickup and panel van body variants appended without changing previous shape indices or collision dimensions. Nearby visible NPC drivers use the existing hand-to-wheel pose.
+- Added close-detail hair, fingers, shoes and an intermittent phone pose to existing articulated character meshes. Waiting rail passengers are spawned near the station.
+- Added Light Rain, Thunderstorm, Winter Fog and Dust Haze with existing slow weather pacing and saved transition values. Added moon rendering and restrained color grading.
+- Fifth camera view (first-person on foot, hood in vehicles), height-aware ray collision; Very Low and Custom presets. Optional WebAudio traffic panning, rail audio routed through the existing limiter.
+- Reviewed project contents: no obsolete ZIPs, cache folders or duplicate assets were included; source and reproducibility scripts retained. Asset provenance documented.
+- Not a full AAA replacement: original generated models and articulated poses, not imported GLB or skeletal animation rigs; rail route is a single straight shuttle, not a regional curved rail network. No new texture compression or SSR. Existing engine and save format retained.
