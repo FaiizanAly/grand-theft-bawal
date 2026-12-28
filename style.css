@@ -130,3 +130,7 @@ body.mobileGame #shopItems button,body.mobileGame #closeShop,body.mobileGame .st
 .mapPin{background:#c77dff}.mapBottom{flex-wrap:wrap}.mapLegend{flex-wrap:wrap}.mapActions{flex-wrap:wrap}
 
 .mapPersonal{background:#ff6775}.mapActions{flex-wrap:wrap;justify-content:flex-end}.mapLegend{flex-wrap:wrap;white-space:normal}.mapBottom{flex-wrap:wrap;gap:6px}.mapActions button:disabled{opacity:.4;cursor:default}
+
+.gearReadout{color:#a9b7ae;font-size:10px;line-height:1.2;margin:-1px 0 5px;text-align:right;font-variant-numeric:tabular-nums}
+
+.tourOptions{border-top:1px solid #526258;padding-top:9px}.tourOptions label{display:flex;align-items:center;justify-content:space-between;gap:7px}.tourOptions select{max-width:65%}.tourOptions button{background:#293832;border:1px solid #526258;border-radius:4px;padding:8px 10px;font-size:11px;color:#e2e8df}.tourOptions button:disabled{opacity:.45;cursor:not-allowed}.tourOptions small{display:block;color:#a6cbb1;margin:5px 0 8px;line-height:1.4}.tourOptions .tourCheck{justify-content:flex-start}.tourPayment{display:flex;gap:6px;flex-wrap:wrap}

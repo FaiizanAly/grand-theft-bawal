@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v3.0 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v3.5 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,7 +20,115 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v3.0 Beta? — Action & Immersion
+## ✨ What's new in v3.5 Beta? — Performance & Polish
+
+**Combined update: all improvements from v3.1 Beta through v3.5 Beta.** No intermediate release is required.
+
+### 🧍 v3.1 — Human Motion
+
+- 🧍 **Articulated character rig:** original connected torso, head, arms, hands, legs and shoes with separately posed joints for the player and nearby people.
+- 🚶 **Natural movement:** distance-driven walk/run rhythm, stance and swing phases, two-bone knee IK, ground-aware feet, jump and landing pose blending.
+- 👕 **Character details:** varied skin, clothing, hair, blinking, subtle torso movement and police uniform details.
+- 🚘 **On-foot collision:** player and nearby ordinary pedestrians avoid car footprints instead of walking directly through them.
+- ⚡ **Performance:** cached body-part meshes, bounded nearby rig budget, and the original character renderer retained for distant actors, lower graphics, seated and impact poses.
+- 🔢 **Correct version display:** home page and browser tab now read the current release from release.js. README version badge and static fallback are synchronized with an optional maintenance command.
+- 💾 Existing map, vehicles, traffic, jobs, Hindi voices and saved progress remain. See [testing notes](TESTING.md).
+
+### 🚗 v3.2 — Advanced Driving
+
+- 🚗 **Vehicle handling:** differentiated acceleration, speed-sensitive steering, brake-before-reverse, automatic torque shifts, slope resistance and wet/off-road grip.
+- 🛞 **Suspension:** sprung chassis pitch and roll, acceleration/braking load transfer, terrain-following wheels and bike lean.
+- 🏎️ **Original car contours:** revised hatchback, sedan, SUV and sports-car body profiles; detailed wheel sidewalls, rims and five-spoke alloy geometry.
+- 🚛 **Vehicle variety:** more detailed bus, truck, tuk-tuk, motorcycle and electric scooter models, including trim and cab/roof accents.
+- 💡 **Functional lights:** brake/reverse, indicators and emergency lights track suspension movement; AI deceleration lights up brake lamps.
+- 🎚️ **Drivetrain feedback:** compact gear/RPM or electric readout and RPM-linked engine sound.
+- ⚡ **Performance:** near mesh detail uses cached parts and reduced mobile wheel segments; far geometry stays lightweight.
+- 💾 Previous v3.1 character upgrade, map, voices, missions, fuel/battery rates and save compatibility retained.
+
+### 🚔 v3.3 — City Response
+
+- 🚔 **Police response:** up to three pursuing police cars on desktop (two on mobile), scaling with wanted level on the existing five-star system.
+- 🗺️ **Smarter pursuit:** A* navigation on the existing road network, last-seen tracking, traffic spacing and stuck-car recovery.
+- 🚧 **Arcade barricades:** at three stars or higher, a temporary two-car formation may appear on suitable wide roads, with map markers and a passable gap.
+- 💥 **Interactive roadside objects:** added bollards and barricades alongside cones, crates and bins; vehicle-footprint impacts, dust and tumbling feedback.
+- ⚡ **Bounded physics:** at most 30 moving props; distant, clear prop sites can restore after an impact.
+- 💾 Existing missions, Indian streets, Hindi voice mix, fuel, traffic signals, graphics settings and save compatibility retained.
+
+### 🎥 v3.4 — Scenic Drive
+
+- 🎥 **Cinematic driving view:** smoother speed-sensitive framing, gentle camera drift, look-ahead and the existing obstacle protection. Press V or tap View.
+- 🗺️ **Scenic routes:** choose from seven Indian-world destinations in the pause menu, including Senthal, the mela, Sunehri City, the lakeside and rural markets.
+- 🌅 **World settings:** choose sunrise, midday, golden hour, blue hour or night; optionally hold the time of day and select any existing weather or automatic weather.
+- 🎨 **Personal vehicle paint:** select eight original colours at a service stop for ₹250 in-game cash or UPI; applies to your starter supercar and showroom purchases.
+- 💾 **Better ownership persistence:** starter paint and the identity of purchased vehicles survive save/reload, including when a purchased car is being driven away from its parking space.
+- ⚡ Existing traffic, physics, police response, Hindi voices, saves and adaptive graphics remain; no new assets or rendering passes required.
+
+### ⚡ v3.5 — Performance & Polish
+
+- 🗺️ **Faster world selection:** spatial indexing of terrain chunks for main rendering, reflection, shadow and predictive-loading passes, plus countryside vegetation selection. The same eligible geometry is retained.
+- 🧠 **Memory management:** least-recently-used character and car mesh caches; inactive entity GPU buffers are released toward mobile/desktop memory targets while geometry used in the current frame is protected.
+- 🔋 **Reduced background work:** a static pause menu redraws about once a second or immediately when world/graphics settings change; rendering is skipped when the document is hidden.
+- 🌅 **Camera polish:** sky perspective now uses the same field of view as the cinematic camera and reflected scene.
+- 💾 **Save protection:** stores the previous valid local save, automatically recovers it when the primary save is unreadable, rejects malformed imports and resets the backup with a confirmed new game. Existing save format and export/import support remain.
+- 📊 **Optional debug diagnostics:** see candidate chunk counts, entity GPU mesh estimates, world mesh memory, adaptive render scale and FPS using F2.
+- 🧪 **Tested release:** 150 exact-match world queries, all three simulated device profiles and all nine shader programs passed. Real Iris Xe/mobile FPS and visual/audio quality still require on-device testing.
+
+<details>
+<summary>📜 Previous versions — expand version history</summary>
+
+<details>
+<summary>🎥 v3.4 Beta — Scenic Drive</summary>
+
+- 🎥 **Cinematic driving view:** smoother speed-sensitive framing, gentle camera drift, look-ahead and the existing obstacle protection. Press V or tap View.
+- 🗺️ **Scenic routes:** choose from seven Indian-world destinations in the pause menu, including Senthal, the mela, Sunehri City, the lakeside and rural markets.
+- 🌅 **World settings:** choose sunrise, midday, golden hour, blue hour or night; optionally hold the time of day and select any existing weather or automatic weather.
+- 🎨 **Personal vehicle paint:** select eight original colours at a service stop for ₹250 in-game cash or UPI; applies to your starter supercar and showroom purchases.
+- 💾 **Better ownership persistence:** starter paint and the identity of purchased vehicles survive save/reload, including when a purchased car is being driven away from its parking space.
+- ⚡ Existing traffic, physics, police response, Hindi voices, saves and adaptive graphics remain; no new assets or rendering passes required.
+
+</details>
+
+<details>
+<summary>🚔 v3.3 Beta — City Response</summary>
+
+- 🚔 **Police response:** up to three pursuing police cars on desktop (two on mobile), scaling with wanted level on the existing five-star system.
+- 🗺️ **Smarter pursuit:** A* navigation on the existing road network, last-seen tracking, traffic spacing and stuck-car recovery.
+- 🚧 **Arcade barricades:** at three stars or higher, a temporary two-car formation may appear on suitable wide roads, with map markers and a passable gap.
+- 💥 **Interactive roadside objects:** added bollards and barricades alongside cones, crates and bins; vehicle-footprint impacts, dust and tumbling feedback.
+- ⚡ **Bounded physics:** at most 30 moving props; distant, clear prop sites can restore after an impact.
+- 💾 Existing missions, Indian streets, Hindi voice mix, fuel, traffic signals, graphics settings and save compatibility retained.
+
+</details>
+
+<details>
+<summary>🚗 v3.2 Beta — Advanced Driving</summary>
+
+- 🚗 **Vehicle handling:** differentiated acceleration, speed-sensitive steering, brake-before-reverse, automatic torque shifts, slope resistance and wet/off-road grip.
+- 🛞 **Suspension:** sprung chassis pitch and roll, acceleration/braking load transfer, terrain-following wheels and bike lean.
+- 🏎️ **Original car contours:** revised hatchback, sedan, SUV and sports-car body profiles; detailed wheel sidewalls, rims and five-spoke alloy geometry.
+- 🚛 **Vehicle variety:** more detailed bus, truck, tuk-tuk, motorcycle and electric scooter models, including trim and cab/roof accents.
+- 💡 **Functional lights:** brake/reverse, indicators and emergency lights track suspension movement; AI deceleration lights up brake lamps.
+- 🎚️ **Drivetrain feedback:** compact gear/RPM or electric readout and RPM-linked engine sound.
+- ⚡ **Performance:** near mesh detail uses cached parts and reduced mobile wheel segments; far geometry stays lightweight.
+- 💾 Previous v3.1 character upgrade, map, voices, missions, fuel/battery rates and save compatibility retained.
+
+</details>
+
+<details>
+<summary>🧍 v3.1 Beta — Human Motion</summary>
+
+- 🧍 **Articulated character rig:** original connected torso, head, arms, hands, legs and shoes with separately posed joints for the player and nearby people.
+- 🚶 **Natural movement:** distance-driven walk/run rhythm, stance and swing phases, two-bone knee IK, ground-aware feet, jump and landing pose blending.
+- 👕 **Character details:** varied skin, clothing, hair, blinking, subtle torso movement and police uniform details.
+- 🚘 **On-foot collision:** player and nearby ordinary pedestrians avoid car footprints instead of walking directly through them.
+- ⚡ **Performance:** cached body-part meshes, bounded nearby rig budget, and the original character renderer retained for distant actors, lower graphics, seated and impact poses.
+- 🔢 **Correct version display:** home page and browser tab now read the current release from release.js. README version badge and static fallback are synchronized with an optional maintenance command.
+- 💾 Existing map, vehicles, traffic, jobs, Hindi voices and saved progress remain. See [testing notes](TESTING.md).
+
+</details>
+
+<details>
+<summary>🏎️ v3.0 Beta — Action & Immersion</summary>
 
 - 🏎️ **Driving feedback:** steering-dependent grip loss, controlled handbrake sliding and tyre tracks that follow rear wheels and fade after 42 seconds.
 - 🔊 **Tyre audio & particles:** an original filtered tyre-scrub sound and short dust/spray puffs linked to slip; the shared audio limiter and mute controls remain.
@@ -30,8 +138,7 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 - 🚶 **Walking animation:** gait responds to actual displacement rather than just a clock; nearby idle characters have subtle breathing.
 - 💾 Existing map, missions, traffic rules, saves, Hindi audio and HD signs are retained. See [testing notes](TESTING.md) for actual validation and limitations.
 
-<details>
-<summary>📜 Previous versions — expand version history</summary>
+</details>
 
 <details>
 <summary>🚆 v2.9 Beta — Living Streets & Railways</summary>
@@ -250,7 +357,7 @@ Choose **Auto** for adaptive performance, or **Low / Medium / High / Ultra** to 
 
 ## 💾 Your progress
 
-Progress is saved in your browser. Use **Export save** before switching browsers, devices or extracted ZIP versions; then **Import save** in the game to recover supported progress. All money and purchases are virtual, not real.
+Progress is saved in your browser, with a best-effort previous-save fallback in the same browser. Use **Export save** before switching browsers, devices or extracted ZIP versions; then **Import save** in the game to recover supported progress. All money and purchases are virtual, not real.
 
 <details>
 <summary>🛠️ Play offline / developer information</summary>

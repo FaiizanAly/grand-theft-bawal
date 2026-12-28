@@ -215,3 +215,57 @@ Results: all three mock configurations passed; sampled snowfall particle counts 
 3. Trigger the existing fictional wanted system; check the pursuit car follows roads, attempts recovery around traffic, flashes lights, and can still start the existing stop dialogue.
 4. Compare near and distant vehicles, listen to tyre sounds while turning, and verify sound stops immediately when muted or paused.
 5. Load an older save, inspect the showroom sign, complete a job, refuel, test Hindi replies, mobile controls, weather, and rail crossing. Measure actual FPS on the target Iris Xe laptop and mobile.
+
+## v3.1 Beta — Human Motion
+
+- All three Node VM/device-mock regression profiles passed (desktop with WebGL extensions, mobile, desktop without extensions). Nine GLSL programs compiled and linked under Mesa EGL GLES2; no shader changes required.
+- Verified release label and synchronization helper, 96 walk/run/ground-offset IK pose combinations (both thigh and shin lengths), jump and landing poses, finite rig mesh vertices, cache identity, oriented vehicle footprint and bounded close-actor rig budget. Example high-detail rig: 2,748 triangles, including head and limb pieces.
+- Player and up to five nearby NPCs on high desktop quality / two on mobile can use the new rig. Individual bone transforms reuse cached body-part meshes; the original renderer remains for special poses and distance/low-quality LOD. The rig is rigid articulated geometry rather than blended skin weights; foot contact and gait are approximations, not a full animation/ragdoll physics engine.
+- On-foot vehicle footprint checks run on the existing movement path. No gameplay changes to entering/exiting, traffic signals, railway or vehicle collision bounds. Full visual collision and animation feel still need real-device review.
+- Static world unchanged from v3.0: 506 world chunks, approximately 58 MiB packed CPU geometry. Desktop and mobile mock static submissions: 100,562 and 72,268 triangles. Example warmed desktop mock CPU frame times: 106, 32, 16, 35, 34, 23 ms; mock time is not browser FPS. No live browser/Iris Xe/mobile FPS or actual game screenshot verified here.
+- Manual test: start the game and check 'V3.1 BETA · HUMAN MOTION' on the menu, walk and sprint on flat ground and scenic hills, jump and land, try punch, approach parked cars and enter/exit, inspect NPC clothing and gait, switch High/Low, verify railway passengers, weather, missions, save/export/import.
+- For each future release, edit release.js then run `node tools/sync-release.cjs` (optional developer-only helper; no runtime dependency). Run `node tools/sync-release.cjs --check` before packaging.
+
+## v3.2 Beta — Advanced Driving
+
+- Existing regression suite plus new drivetrain tests: three-second acceleration ordering (sports car > sedan > truck), wet vs dry grip, braking before reverse, reverse speed cap, empty-fuel coast-down, steer/handbrake drift, gear/RPM, and all eight representative vehicle style/class meshes. All new vertex arrays were finite.
+- Tested spring convergence, acceleration pitch and outside body roll, bridge ramp support height, wheel footprint sampling and lamp mount coordinates. Physics is a bounded arcade bicycle/longitudinal approximation, not a full rigid-body tire/suspension solver. Wheel height follows sampled terrain; spring motion applies to the visible body. AI traffic continues using its original lane/signal driving logic.
+- Updated original sedan, hatch, utility and coupe body profiles and the bus/truck/tuk-tuk/bike/scooter details. Representative high-detail desktop sedan is now 3,504 triangles including wheels and glass (v3.1: 1,928), while the far example remains 1,104. Mobile near sedan is 3,184 with reduced wheel slices; models are cached and previous far LOD is retained. Added detail does increase near geometry.
+- Static world unchanged (506 chunks, ~58 MiB); mock static submissions 100,562 desktop and 72,268 mobile. A warmed desktop mock CPU run sampled 122, 21, 44, 17, 16, 10 ms; these are not real browser/GPU FPS measurements.
+- Nine existing GLSL programs compiled and linked in Mesa EGL GLES2. No new external assets or dependencies. Fuel/battery consumption formula and save key/schema were preserved.
+- Manual test: compare starter supercar vs truck/tuk-tuk/scooter, accelerate, brake and reverse, observe gears and RPM, drift with steering + handbrake, drive over bridge/rural slopes, compare wet/dry roads, inspect stop/reverse/indicator lights and body motion. Verify fuel/service, tow, traffic lights, mobile controls and mission/save rules. Actual audio, visual quality and FPS still need real-device validation.
+
+## v3.3 Beta — City Response
+
+- All three Node VM/device-mock regression profiles passed (desktop with extensions, mobile configuration, desktop without derivative/instancing extensions); all nine existing GLSL programs compiled and linked in Mesa EGL GLES2. Every top-level JavaScript file passed syntax validation.
+- New tests compare the A* path with the existing Dijkstra route (approximately 924 game units), spawn two responding units at three stars in a controlled setting, check pursuit displacement, two-car blockade placement, response cleanup, prop types and collision index idempotence. Existing tests cover saving, driving, jobs, dialogue, traffic, signals and rendering fallbacks.
+- 117 interactive roadside props in the mock world; moving props capped at 30. Police response capped at three pursuit cars (two on mobile), plus one optional two-car formation. Blockade placement may be skipped when no appropriate road is clear. No full destruction of static buildings or persistent prop damage.
+- Static world unchanged (506 chunks, approximately 58 MiB CPU geometry). Representative mock desktop frame submitted 100,562 static triangles; warmed mock CPU samples were 95, 18, 34, 14, 18, 21 ms. Mock timings are not actual FPS.
+- Manual device checks still needed: wanted levels, police chase and fine, clear wanted, blockade passability, strikes on the new props, mobile graphics performance, save/load, missions and voice playback. No real Iris Xe/mobile frame rate or visual screenshots were measured in this workspace.
+
+## v3.4 Beta — Scenic Drive
+
+- Regression tests exercise all seven scenic route selections, 30 camera parameter samples (on foot, driving and reversing), invalid world settings, weather override, paused/resumed day clock and new/old-format save restore.
+- Tested starter repaint and parked-car save restore, duplicate/same-colour rejection, ₹250 cash and UPI payments, wanted-level restriction, purchased vehicle slot identity, preservation of the utility van model and no duplicated purchased car on active-vehicle restore.
+- New options are in the existing scrollable pause menu, accessible using mouse or touch. The scenic route pins the nearest road location; it does not drive the car automatically or create new map locations. Paint is a colour change on the existing model, not an extra physical tuning system.
+- No additional renderer passes, geometry, textures or audio. Weather selections use the existing effects and quality setting; graphics settings still control effect detail.
+- Three mock profiles and nine Mesa EGL/GLES2 shader programs checked. As in prior releases, physical Iris Xe/mobile performance, interactive screenshots, subjective visual/audio quality and manual play testing remain unverified.
+
+## v3.5 Beta — Performance & Polish
+
+- All three device-mock regression profiles (desktop extensions, mobile, desktop no extensions) passed the cumulative v3.1–v3.5 checks. All nine GLSL programs compiled/linked in Mesa EGL GLES2. Top-level JavaScript syntax and release labels checked; ZIP validated.
+- 150 map/radius query combinations compare spatial index results with the full 506-chunk scan, including ordering. All match. Average candidate scan was 10% of the full list across the selected positions and radii, with 84/506 candidates at the representative Senthal spawn query. Nine countryside vegetation query comparisons also matched. These are candidate-selection counts, not a claim of a 90% total-frame speedup.
+- Exact same world geometry and rendering eligibility retained. Desktop representative mock static triangle submission: 100,562; mobile: 72,268. Packed static CPU geometry remains approximately 58 MiB. Real GPU memory comprises additional textures, render targets and buffers not included in the debug mesh estimates.
+- CPU cache caps: 220 character meshes, 110 vehicle mesh entries (LRU). Entity GPU cache target: 12 MiB / 180 entries on mobile, 26 MiB / 260 entries on desktop; active frame meshes are exempt, so this is not a hard cap. Tests verify LRU order, byte-target eviction and active-frame protection.
+- Backup save tests cover current/previous valid records, invalid JSON, invalid shapes, corrupt primary recovery, reset backup, legacy format and preserving the previous valid backup when replacing a corrupt primary. Backup is best effort and does not replace exporting a save, since both records share the same local browser storage.
+- Idle menu checks verify that repeated unchanged frames are skipped and settings changes trigger a redraw. The menu redraws about once a second rather than 10 times per second when unchanged. FOV synchronized for camera and sky/planar reflection.
+- Example desktop warmed CPU-only mock frame sample: [89, 21, 18, 27, 16, 14] ms; timings include simulation/JS mesh work with mocked GL calls, not actual FPS. Compare cautiously with v3.4 sample [107, 18, 18, 23, 18, 18] ms; one run does not establish a real speedup.
+- Interactive browser testing is unavailable in this executor: Chromium launcher exists but the actual executable and Playwright-managed browser are missing. Real Iris Xe, Android and iOS device performance, visual artifacts, audio, and playability still require manual testing. No guaranteed 30/60 FPS result or AAA photorealism claimed.
+
+### Release checklist for the player/developer
+1. Export your existing save before replacing files, then open the new index.html or deploy the complete archive.
+2. Test a fresh game and a restored save: spawn car, cash, ATM/UPI, jobs, shops, fuel, tow and vehicle ownership.
+3. Walk/run/jump, switch views, drive each vehicle type, use signals, try police pursuit and clear wanted, visit mela and rail crossings.
+4. Try the new weather/time, GPS tour and paint controls; save/reload both on foot and driving a purchased car.
+5. Verify portrait rotation prompts, landscape touch inputs, Hindi speech overlap/distance, and graphics modes under a real device's load. Use Auto/Medium and a 30 FPS cap if necessary.
+6. Verify the current menu shows V3.5 BETA · PERFORMANCE & POLISH and README shows the entire combined update.

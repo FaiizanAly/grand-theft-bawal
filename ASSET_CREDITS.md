@@ -23,3 +23,13 @@ assign a new open-source license to the user's project.
 v3.0: roadside cones, crates, bins, vehicle trim and tyre marks are original
 procedural geometry in action.js. Tyre scrub is generated from filtered noise
 through the existing Web Audio mixer; there are no external recordings.
+
+v3.1: characters.js contains original procedural rigid skeletal body parts, clothing and animation. No external rig, model or animation assets.
+
+v3.2: vehicles.js supplies original procedural contour rings, wheel and trim meshes. All drivetrain and suspension functions are project-authored arcade approximations.
+
+v3.3: all police response vehicles reuse original GTB models; new bollards and barricades are original procedural meshes in action.js. No external assets.
+
+v3.4: scenic routes and paint colours use existing procedural world and vehicle assets. No new external assets.
+
+v3.5: no new audio, models, textures, libraries or external assets. All prior procedural assets retained.

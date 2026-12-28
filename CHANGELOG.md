@@ -267,3 +267,36 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Added distance-driven wheel spin and animated gait, cached distance LOD, original curved wheel arches and cabin details, and chase-only emergency lights.
 - Kept prior world, railway, save schema, missions, mobile controls and original assets. No external libraries.
 - Revised README latest release and kept v2.9 nested under the single history dropdown.
+
+## v3.1 Beta — Human Motion
+- New characters.js: cached articulated rigid body-part meshes with individual joint transforms, distance-driven gait, knee IK, blink, jump and landing poses.
+- Added vehicle-footprint collision checks for walking; allowed movement out of overlaps. Existing special-purpose phone, seated, fall and ride poses remain on the original renderer.
+- Fixed obsolete V2.3 menu label. release.js sets the runtime menu and title; optional tools/sync-release.cjs synchronizes static fallback, title and README badge.
+- Bounded mobile/desktop close-character rig budget; preserved save schema and gameplay.
+
+## v3.2 Beta — Advanced Driving
+- New vehicles.js: type-specific drivetrain parameters, steering yaw, brake-before-reverse, automatic torque shifts, RPM and surface/grade traction.
+- Sprung body, terrain sample wheel support, body pitch/roll and bike lean; brake lamps/indicators/emergency lights mounted to sprung coordinates.
+- Original near-model contours, premium tire sidewalls and five-spoke wheels, cab/roof accents across existing vehicle classes; far-model LOD retained.
+- Compact drivetrain HUD, engine pitch linked to RPM; shared audio volume and fuel usage unchanged.
+- Updated release metadata, README badge and nested version history; no save format change.
+
+## v3.3 Beta — City Response
+- Added police.js: A* routing, last-seen tracking, staged backup vehicles, bounded police spawning and pursuit recovery on the existing road graph.
+- Added optional two-car temporary arcade barricades on suitable wide roads at higher wanted levels, pursuit light/siren integration and distinct map markers; response vehicles clear with the wanted level.
+- Expanded the existing interactive street prop set with procedural bollards and barricades. Improved footprint impacts, dust, idempotent collision registration, bounded movement and clear-site recovery.
+- Preserved ordinary traffic lanes, signals, pedestrian officers, missions, current save schema, existing voices and fuel usage. No external assets or dependencies.
+
+## v3.4 Beta — Scenic Drive
+- Added touring.js with optional local weather/time control, hold-time option, and seven guided road destinations using the existing map navigation.
+- Enhanced the existing cinematic view with speed-dependent distance, FOV, gentle angle drift and forward composition; retained mouse/touch camera controls and collision prevention.
+- Added a pause-menu paint service for eight colours, ₹250 cash or UPI, stationary owned vehicles at existing service points with no active wanted level.
+- Persisted starter vehicle paint, stable purchased-vehicle slot and optional world overrides in backward-compatible GTB-save-1 saves. Corrected clamping of purchased utility models on restore.
+- Updated menu release label and version badge. No new runtime assets, external services or paid dependencies.
+
+## v3.5 Beta — Performance & Polish (combined v3.1–v3.5 release)
+- Added performance.js: exact radius spatial index for streamed chunks in main, shadow, reflection and predictive-load passes, and countryside vegetation.
+- LRU access for vehicle and character CPU caches with strict entry caps; inactive entity GPU buffer eviction toward 12 MiB mobile / 26 MiB desktop targets, while protecting the current frame. Debug HUD reports entity and world GPU mesh estimates and candidate counts.
+- Reduced pause menu rendering to once per second when unchanged, with immediate re-render for settings changes; skip hidden-document rendering; matched sky FOV to all camera modes.
+- Validated local save records and imported data; best-effort previous valid save backup, fallback on invalid primary, reset both copies on confirmed new game. Existing save key and GTB-save-1 format unchanged.
+- Combined v3.1–v3.5 changes into the visible README What's New, retained nested history and synchronized home/version labels. All preceding gameplay and procedural assets included.
