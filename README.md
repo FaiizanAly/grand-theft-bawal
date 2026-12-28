@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v2.7 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v2.8 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,11 +20,24 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v2.7 Beta? — Balanced Audio
+## ✨ What's new in v2.8 Beta? — HD Signboards
+
+- 🪧 **HD shop and road signs:** sharper lettering, natural text proportions, high-contrast outlines, and up to 2048px textures.
+- 🏪 **Better distance visibility:** storefronts, Faizan Enterprises, the mela, and other signs remain visible farther away, with mipmapping and optional anisotropic filtering.
+- 📖 **Simplified changelog:** all older updates are inside one expandable version-history section.
+
+<details>
+<summary>📜 Previous versions — expand version history</summary>
+
+<details>
+<summary>🔊 v2.7 Beta — Balanced Audio</summary>
+
 
 - 🔊 **Equal dialogue loudness:** all 82 bundled Hindi recordings are normalized, including 24 player replies. Real distance attenuation keeps faraway vendors quieter.
 - 🚗 **More audible engines:** stronger vehicle engine sound that changes with speed/type, plus three pooled nearby traffic engine sources.
 - 🎚️ **Controlled audio mix:** a shared safety compressor helps prevent clipping, with gentle background dialogue ducking during conversations.
+
+</details>
 
 <details>
 <summary>🌿 Previous update (v2.6 Beta — Natural Open World)</summary>
@@ -156,6 +169,8 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 - 📱 **Adaptive graphics:** HD is the default; Medium, Low and Potato remain available for slower devices.
 
 > Graphics are original and stylized, not a photorealistic replica. Actual FPS depends on your device and browser.
+
+</details>
 
 </details>
 

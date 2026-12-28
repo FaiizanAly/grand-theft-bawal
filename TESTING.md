@@ -178,3 +178,8 @@ Results: all three mock configurations passed; sampled snowfall particle counts 
 - Representative mock original-spawn static geometry: 82,867 desktop and 56,907 mobile submitted triangles. 475 packed chunks; approximately 54 MiB of CPU static geometry. GPU mesh loading remains budgeted and distance-limited.
 - Offline measured all 82 clips: active speech RMS before -27.92 to -11.71 dBFS; after -20.69 to -20.23 dBFS. Player mean -20.46 dBFS, NPC mean -20.44 dBFS. Level/window algorithm documented in tools/normalize-voices.py.
 - Browser screenshot and real-device FPS/audio listening could not be performed: local Chromium executable is missing. Intel Iris Xe / Android / iOS FPS, perceived mix, and visual artifacts still need device testing.
+
+## v2.8 Beta — HD signboards
+- Aspect-preserving texture layout, measured width fitting, 2048×256 showroom sign texture, distance LOD, extended sign distance, and GPU cache release verified in smoke tests.
+- The mock suite checks texture cache budget in desktop, mobile, and WebGL derivative-disabled modes. Updated sign shader compiled with the existing GLES2 program suite.
+- Real-device visual legibility and FPS remain unmeasured; perceived readability still depends on the board's screen-space size, distance, weather and render resolution.

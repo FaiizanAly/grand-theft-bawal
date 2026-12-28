@@ -244,3 +244,9 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Equal near-field dialogue gain with smooth attenuation as NPCs and vendors move away. Background voices are ducked during conversation, not cut off merely due to a new sound.
 - Increased player engine level, speed/type-dependent tone and level, three pooled proximity-based traffic engines; shared output compressor and pause/mute handling.
 - Native Hindi speech synthesis remains dependent on the device voice and cannot be normalized at the PCM level by the browser API.
+
+## v2.8 Beta — HD Signboards & Version History
+- Aspect-aware procedural signboard rasterization preserves natural glyph proportions on wide and tall boards, without changing their 3D size or wording.
+- All existing boards use measured, bold text, subtle contrast outlines and power-of-two textures up to 2048px, including Faizan Enterprises, shops, route signs and mela signs.
+- Extended sign drawing distances, weather-dependent fog, improved night readability, trilinear mipmaps and optional up-to-8x anisotropy. Mobile and desktop use distance-dependent texture detail and bounded texture caches (20/32 MiB).
+- GitHub README now keeps all earlier version details inside one collapsed version-history section; the current version remains visible.
