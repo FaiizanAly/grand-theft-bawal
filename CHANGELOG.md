@@ -229,3 +229,18 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Continue supporting existing saves and retain all prior features, weather and graphics presets.
 
 - All player-controlled vehicle fuel/battery consumption reduced by 70% per distance relative to v2.4: car 0.0018%, bike 0.00135%, EV 0.0012%, heavy vehicle 0.0024% per world unit. No idle drain; service and prices unchanged.
+
+## v2.6 Beta — Natural Open World
+- Deterministic layered gradient Perlin terrain on a new southern strip; 6,744 height samples. Shared triangular interpolation is used for ground placement. The original urban geometry is unchanged.
+- Catmull-Rom centerline, 98 joined road sections, road ribbons, shoulders, markings, lamps and guardrail details. Lane-following traffic and the full map/nav graph include the new route.
+- Grid-accelerated Poisson rejection places 650 environmental objects with 7.2m minimum spacing and road clearance. Four reusable meshes, distance/density scaling and GPU foliage/grass gust animation.
+- Procedural terrain splat blending (grass/earth/rock), sparse snow tint, shallow/deep water color with procedural bed distortion, four-layer cloud transmittance at high detail, atmospheric scattering approximations.
+- Two-bone foot height correction close to the player, slope-adjusted vehicle visuals, and a seated driver wheel and two-bone arm pose for the actively driven car at higher detail.
+- Idle-time predictive GPU streaming, using the existing frustum and memory budget. Existing CPU world geometry remains generated at startup.
+- Limitations: no general stair/climb solver, full skeletal foot locking, true volumetric 3D clouds, physical scene refraction, or worker-based CPU world streaming. The custom WebGL architecture remains intact.
+
+## v2.7 Beta — Balanced Audio
+- All 82 original Hindi clips normalized offline, including 24 player replies. Measured active-speech RMS after encoding is -20.69 to -20.23 dBFS. No lines replaced or removed.
+- Equal near-field dialogue gain with smooth attenuation as NPCs and vendors move away. Background voices are ducked during conversation, not cut off merely due to a new sound.
+- Increased player engine level, speed/type-dependent tone and level, three pooled proximity-based traffic engines; shared output compressor and pause/mute handling.
+- Native Hindi speech synthesis remains dependent on the device voice and cannot be normalized at the PCM level by the browser API.

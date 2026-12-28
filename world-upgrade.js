@@ -1,6 +1,6 @@
 /* GTB original district generator. All positions and meshes are authored procedurally;
    no network assets or map data. The legacy core is left intact. */
-const expandedBounds={minX:-560,maxX:560,minZ:-448,maxZ:560};
+const expandedBounds={minX:-560,maxX:560,minZ:-448,maxZ:640};
 const lakeVisitors=[];
 const lakePlace={x:56,z:459,name:"Sunehri Lake",rx:31,rz:20,y:.085};
 const districtPlaces=[
@@ -96,7 +96,7 @@ function buildFuelStation(x,z,name){if(![-6,0,6].every(dx=>[-4,0,4].every(dz=>sa
 // taxi services and missions retain their existing logic and identities.
 let expansionNext=0;
 function projectRoad(r,x,z){let dx=r.x2-r.x1,dz=r.z2-r.z1,len=Math.hypot(dx,dz),t=clamp(((x-r.x1)*dx+(z-r.z1)*dz)/(len*len),0,1);return {t,len,dx:dx/len,dz:dz/len,x:r.x1+t*dx,z:r.z1+t*dz}}
-function spawnExpansionCar(){let options=expansionRoads.map(r=>({r,...projectRoad(r,player.x,player.z)})).filter(p=>Math.hypot(p.x-player.x,p.z-player.z)<90&&p.len>48);if(!options.length)return;
+function spawnExpansionCar(){let options=expansionRoads.map(r=>({r,...projectRoad(r,player.x,player.z)})).filter(p=>Math.hypot(p.x-player.x,p.z-player.z)<90&&p.len>(p.r.scenic?4:48));if(!options.length)return;
  for(let attempt=0;attempt<10;attempt++){let p=pick(options),dir=Math.random()<.5?-1:1,t=clamp(p.t+(Math.random()<.5?-1:1)*rand(20,mobileMode?57:85)/p.len,.04,.96),x=p.r.x1+p.dx*p.len*t+p.dz*dir*2.3,z=p.r.z1+p.dz*p.len*t-p.dx*dir*2.3;if(Math.hypot(x-player.x,z-player.z)<15||!safe(x,z,1)||cars.some(c=>Math.hypot(c.x-x,c.z-z)<6))continue;
  let fancy=districtName(x,z)==='Sunehri City',type=fancy?pick(['Car','Car','Car','Car','Bus']):pick(['Car','Car','Car','Bike','Scooter','Tuk-tuk','Bus','Truck']),c=makeCar(x,z,Math.atan2(p.dx*dir,p.dz*dir),type,true);if(fancy&&type==='Car'){c.bodyStyle=Math.random()<.6?'sedan':'utility';c.model=c.bodyStyle==='sedan'?pick([2,3,4]):pick([3,4,5]);}Object.assign(c,{expansion:true,expRoad:p.r,expDir:dir,base:type==='Bus'||type==='Truck'?7:rand(6,11),s:2});return c;}}
 function spawnExpansionPerson(){let choices=expansionWalkways.filter(p=>Math.hypot(p.x-player.x,p.z-player.z)>13&&Math.hypot(p.x-player.x,p.z-player.z)<85);if(!choices.length)return;let p=pick(choices),t=rand(-7,7),x=p.x+p.dx*t,z=p.z+p.dz*t;if(!safe(x,z,.35)||people.some(o=>Math.hypot(o.x-x,o.z-z)<1.1))return;
@@ -120,11 +120,11 @@ function expansionTick(dt){
   if((dir>0&&(1-p.t)*p.len<18)||(dir<0&&p.t*p.len<18)){c.turnIndicator=dir;c.indicatorUntil=clock+1.4}
   if((dir>0&&p.t>.97)||(dir<0&&p.t<.03)){// continue onto a connected road if present, otherwise controlled U-turn
    let end=dir>0?{x:r.x2,z:r.z2}:{x:r.x1,z:r.z1},links=expansionRoads.filter(q=>q!==r&&(Math.hypot(q.x1-end.x,q.z1-end.z)<9||Math.hypot(q.x2-end.x,q.z2-end.z)<9));
-   if(links.length&&Math.random()<.65){let q=pick(links);c.expRoad=q;c.expDir=Math.hypot(q.x1-end.x,q.z1-end.z)<9?1:-1;c.turnIndicator=Math.sign(Math.atan2((q.x2-q.x1)*c.expDir,(q.z2-q.z1)*c.expDir)-c.a)||1;c.indicatorUntil=clock+3}else c.expDir=-dir;c.stop=.3;continue}
+   if(links.length&&(r.scenic||Math.random()<.65)){let q=r.scenic?(scenicSegments[r.index+dir]||links.find(q=>!q.scenic)||pick(links)):pick(links);c.expRoad=q;c.expDir=Math.hypot(q.x1-end.x,q.z1-end.z)<9?1:-1;c.turnIndicator=Math.sign(Math.atan2((q.x2-q.x1)*c.expDir,(q.z2-q.z1)*c.expDir)-c.a)||1;c.indicatorUntil=clock+3}else c.expDir=-dir;c.stop=.3;continue}
   if(c.stop>0){c.stop-=dt;c.s=0;continue}
   let t=clamp(p.t+dir*8/p.len,0,1),x=r.x1+p.dx*p.len*t+p.dz*dir*2.3,z=r.z1+p.dz*p.len*t-p.dx*dir*2.3,dx=x-c.x,dz=z-c.z,d=Math.hypot(dx,dz)||1,angle=Math.atan2(dx,dz),turn=Math.atan2(Math.sin(angle-c.a),Math.cos(angle-c.a));if(Math.abs(turn)>.25){c.turnIndicator=Math.sign(turn);c.indicatorUntil=clock+1.5}c.a+=clamp(turn,-dt*3,dt*3);
   // Brake before the stop line on red or amber; once inside a junction, clear it.
-  let axis=r.x1===r.x2?'z':'x',j=expansionJunctions.find(j=>(axis==='z'?j.x===r.x1:j.z===r.z1)&&((j[axis]-c[axis])*dir)>7&&((j[axis]-c[axis])*dir)<34&&signalPhase(j,axis)!=='green'),stopDist=j?Math.max(0,(j[axis]-c[axis])*dir-9.5):Infinity,railStop=r.x1===-208&&r.x2===-208&&railClosed()&&((340-c.z)*dir)>5&&((340-c.z)*dir)<26,railDist=railStop?Math.max(0,(340-c.z)*dir-10):Infinity,red=Boolean(j)||railStop,lim=Math.min(c.base,trafficFollowing(c),Math.abs(turn)>.65?3:20,red?Math.sqrt(Math.min(stopDist,railDist)*8):Infinity);c.s=clamp(c.s+clamp(lim-c.s,-dt*9,dt*4),0,c.base);
+  let axis=r.x1===r.x2?'z':'x',j=r.scenic?null:expansionJunctions.find(j=>(axis==='z'?j.x===r.x1:j.z===r.z1)&&((j[axis]-c[axis])*dir)>7&&((j[axis]-c[axis])*dir)<34&&signalPhase(j,axis)!=='green'),stopDist=j?Math.max(0,(j[axis]-c[axis])*dir-9.5):Infinity,railStop=r.x1===-208&&r.x2===-208&&railClosed()&&((340-c.z)*dir)>5&&((340-c.z)*dir)<26,railDist=railStop?Math.max(0,(340-c.z)*dir-10):Infinity,red=Boolean(j)||railStop,lim=Math.min(c.base,trafficFollowing(c),Math.abs(turn)>.65?3:20,red?Math.sqrt(Math.min(stopDist,railDist)*8):Infinity);c.s=clamp(c.s+clamp(lim-c.s,-dt*9,dt*4),0,c.base);
   let step=Math.min(c.s*dt,d,stopDist,railDist),nx=c.x+dx/d*step,nz=c.z+dz/d*step;if(moveAllowed(c,nx,nz)){c.x=nx;c.z=nz;c.wait=0}else{c.s=0;if(red||lim<.2)continue;c.wait=(c.wait||0)+dt;if(c.wait>4){c.expDir=-dir;c.wait=0}}
  }
  for(let p of people){if(!p.expansion||!p.walkAnchor||p.impact||p.onboard||p.angryUntil>clock)continue;if(p.pause>0){p.pause-=dt;continue;}let a=p.walkAnchor,dir=p.walkDir;if(cars.some(c=>Math.abs(c.s)>2&&Math.hypot(c.x-p.x,c.z-p.z)<2.5)){p.walkDir=-dir;p.pause=.5;continue}let t=p.walkOffset+dir*p.speed*dt,nx=a.x+a.dx*t,nz=a.z+a.dz*t;if(Math.abs(t)>15||!safe(nx,nz,.3)||people.some(o=>o!==p&&!o.impact&&Math.hypot(o.x-nx,o.z-nz)<.38)){p.walkDir=-dir;continue}p.x=nx;p.z=nz;p.walkOffset=t;p.a=Math.atan2(a.dx*dir,a.dz*dir)}
@@ -134,7 +134,7 @@ function drawExpansionSignals(a){for(let j of expansionJunctions){if(Math.hypot(
 
 // The original planar collision system can traverse this raised, single-layer
 // overbridge; no stacked drivable roadway crosses it underneath.
-function surfaceHeight(x,z){if(Math.abs(x)>8.7||z<320||z>390)return 0;if(z<344)return (z-320)/24*3.0;if(z>366)return (390-z)/24*3.0;return 3.0}
+function surfaceHeight(x,z){if(z>=548)return countrySurfaceHeight(x,z);if(Math.abs(x)>8.7||z<320||z>390)return 0;if(z<344)return (z-320)/24*3.0;if(z>366)return (390-z)/24*3.0;return 3.0}
 function buildCrossings(){
  // Road overbridge across a narrow drainage channel in Aman Vihar.
  b(0,-.065,355,58,.10,9,'#5c7979');for(let z=320;z<390;z+=3.5){let n=Math.min(z+3.5,390),y1=.075+surfaceHeight(0,z),y2=.075+surfaceHeight(0,n),col=rgb('#5d5d58');for(let v of [[-8.7,y1,z],[8.7,y1,z],[8.7,y2,n],[-8.7,y1,z],[8.7,y2,n],[-8.7,y2,n]])world.push(...v,col[0]+2,col[1],col[2]);for(let side of [-1,1]){b(side*8.65,(y1+y2)/2+.36,(z+n)/2,.22,.64,n-z,'#a09d91');obstacle(side*8.65,(z+n)/2,.22,n-z,.64)}if(Math.round(z/3.5)%2===0){b(0,(y1+y2)/2+.018,(z+n)/2,.12,.02,2.1,'#d0c6a0')}}

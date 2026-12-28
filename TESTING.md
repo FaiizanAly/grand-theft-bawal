@@ -170,3 +170,11 @@ Results: all three mock configurations passed; sampled snowfall particle counts 
 - Spatial grid candidates were approximately 2–3% of full scans in the sampled queries; exact collision and traffic following match the full scan results. This is a query candidate count, not an overall game speed measurement.
 - Tested 1,000 world units of travel from full charge/tank: car 98.2%, EV 98.8%, heavy 97.6%, bike 98.65%; zero-distance consumption unchanged. All rates are 30% of v2.4, or 70% less usage per equal distance. Empty-tank roadside refill, tow, cash/UPI and service tests retained.
 - Real device FPS, visual quality, WebGL rendering and audio are not verified on physical Iris Xe or mobile hardware. The cache budgets are soft accounting for streamed static meshes only.
+
+## v2.6/v2.7 — Environment and audio regression
+- Deterministic 6,744-height grid; spline continuity, height agreement, 98 sections, 650 vegetation instances with pairwise spacing and road clearance checked. Road graph reaches the new countryside (69 sampled route waypoints).
+- Tested ground IK lengths, finite character/driver meshes, tree instance transforms, bounded GPU prefetch and old/new map navigation. Existing regression suite covers savings, jobs, fuel/EV, starter vehicle, traffic, mobile graphics, weather, rendering and graphics fallbacks.
+- Mesa EGL/GLES2 compiled and linked all nine shader programs. Mock desktop, mobile and derivative-extension-disabled profiles test simulation and renderer logic; they are not real GPU performance benchmarks.
+- Representative mock original-spawn static geometry: 82,867 desktop and 56,907 mobile submitted triangles. 475 packed chunks; approximately 54 MiB of CPU static geometry. GPU mesh loading remains budgeted and distance-limited.
+- Offline measured all 82 clips: active speech RMS before -27.92 to -11.71 dBFS; after -20.69 to -20.23 dBFS. Player mean -20.46 dBFS, NPC mean -20.44 dBFS. Level/window algorithm documented in tools/normalize-voices.py.
+- Browser screenshot and real-device FPS/audio listening could not be performed: local Chromium executable is missing. Intel Iris Xe / Android / iOS FPS, perceived mix, and visual artifacts still need device testing.

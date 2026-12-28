@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v2.5 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v2.7 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,7 +20,27 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v2.5 Beta? — Performance & Driving Quality of Life
+## ✨ What's new in v2.7 Beta? — Balanced Audio
+
+- 🔊 **Equal dialogue loudness:** all 82 bundled Hindi recordings are normalized, including 24 player replies. Real distance attenuation keeps faraway vendors quieter.
+- 🚗 **More audible engines:** stronger vehicle engine sound that changes with speed/type, plus three pooled nearby traffic engine sources.
+- 🎚️ **Controlled audio mix:** a shared safety compressor helps prevent clipping, with gentle background dialogue ducking during conversations.
+
+<details>
+<summary>🌿 Previous update (v2.6 Beta — Natural Open World)</summary>
+
+- 🏞️ **Scenic highway:** new southern countryside with layered Perlin elevations, 98 connected spline road sections, roadside lamps, curved pavements and guardrail details. Map and pin routing extend into this area.
+- 🌳 **Natural vegetation:** 650 deterministic Poisson-spaced trees, shrubs, grasses and rocks; four shared instanced meshes, gust-driven foliage and rooted grass.
+- 🎨 **Terrain materials:** multi-way procedural grass, earth and rock blending, wet soil, restrained localized snowfall, and improved lake depth tint and ripple refraction approximation.
+- ☁️ **Atmosphere:** layered moving clouds on higher desktop quality, Rayleigh/Mie-inspired sky and soft procedural cloud shadows.
+- 🚶 **Ground-aware animation:** two-bone foot placement on the new hills, terrain-following vehicle pose and player car steering-hand IK on higher detail.
+- ⚡ **Streaming:** predictive, bounded idle-time GPU chunk uploads; existing frustum, eviction, and adaptive resolution systems remain.
+- 🛠️ Actual browser / Iris Xe FPS has not been verified. Terrain and world collision remain single-layer, and the cloud and water optical effects are lightweight approximations.
+
+</details>
+
+<details>
+<summary>📜 Previous updates (v2.5 Beta — Performance & Driving Quality of Life)</summary>
 
 - ⛽ **70% slower fuel and battery drain:** all vehicles consume 30% of their v2.4 per-distance energy; idle use remains zero. Refill prices and charging behavior are unchanged.
 - ⚡ **Smarter rendering:** world chunks and shop signs outside the camera frustum are skipped, including mirrored views and shadow-map chunks where applicable.
@@ -31,6 +51,8 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 - 🗺️ **Efficient full map:** the game pauses its 3D rendering while the full map is open.
 - 📊 **Optional debug HUD (F2):** view FPS, adaptive scale, submitted chunk draws and streamed static mesh memory.
 - 🎮 All earlier features remain included, including the new starter supercar, original weather, advanced graphics and Hindi dialogue.
+
+</details>
 
 <details>
 <summary>📜 Previous updates (v2.4 Beta — Advanced Realism)</summary>
