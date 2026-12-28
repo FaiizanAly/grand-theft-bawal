@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v2.9 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v3.0 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,7 +20,21 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v2.9 Beta? — Living Streets & Railways
+## ✨ What's new in v3.0 Beta? — Action & Immersion
+
+- 🏎️ **Driving feedback:** steering-dependent grip loss, controlled handbrake sliding and tyre tracks that follow rear wheels and fade after 42 seconds.
+- 🔊 **Tyre audio & particles:** an original filtered tyre-scrub sound and short dust/spray puffs linked to slip; the shared audio limiter and mute controls remain.
+- 🚧 **Interactive street furniture:** cones, crates and bins can tumble when struck; their collisions are removed and restored only when the area is clear.
+- 🚔 **Police chase AI:** the pursuit car uses the existing road graph, checks traffic and solid collisions, and attempts a short reverse when stuck. Emergency lights flash only during the active chase.
+- 🚘 **Vehicle realism:** rotating wheels follow actual travelled distance and wheel size, with curved arch trim, added cabin details and a simpler cached distant model.
+- 🚶 **Walking animation:** gait responds to actual displacement rather than just a clock; nearby idle characters have subtle breathing.
+- 💾 Existing map, missions, traffic rules, saves, Hindi audio and HD signs are retained. See [testing notes](TESTING.md) for actual validation and limitations.
+
+<details>
+<summary>📜 Previous versions — expand version history</summary>
+
+<details>
+<summary>🚆 v2.9 Beta — Living Streets & Railways</summary>
 
 - 🏘️ **More detailed Senthal:** 170 façades with shop shutter, window, roof, drainpipe or balcony details, 460 roadside drainage details and 118 road patches.
 - 🌳 **Natural foliage:** new tapered branches, irregular leaf clusters and additional street landscaping with power poles and cables.
@@ -32,8 +46,7 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 - ⚙️ **Optimization:** distance-culling for façade detail, plus Very Low and Custom graphics settings.
 - 💾 Existing shops, missions, controls, Hindi voices, saves and v2.8 HD signs remain. See [asset credits](ASSET_CREDITS.md) and [testing notes](TESTING.md).
 
-<details>
-<summary>📜 Previous versions — expand version history</summary>
+</details>
 
 <details>
 <summary>🪧 v2.8 Beta — HD Signboards</summary>

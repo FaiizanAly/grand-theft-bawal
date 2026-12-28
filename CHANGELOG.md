@@ -261,3 +261,9 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Fifth camera view (first-person on foot, hood in vehicles), height-aware ray collision; Very Low and Custom presets. Optional WebAudio traffic panning, rail audio routed through the existing limiter.
 - Reviewed project contents: no obsolete ZIPs, cache folders or duplicate assets were included; source and reproducibility scripts retained. Asset provenance documented.
 - Not a full AAA replacement: original generated models and articulated poses, not imported GLB or skeletal animation rigs; rail route is a single straight shuttle, not a regional curved rail network. No new texture compression or SSR. Existing engine and save format retained.
+
+## v3.0 Beta — Action & Immersion
+- Added action.js: bounded tyre marks, slip-driven audio and particles, interactive cones/crates/bins with indexed collision removal, recovery and offscreen restoration, plus graph-based police pursuit.
+- Added distance-driven wheel spin and animated gait, cached distance LOD, original curved wheel arches and cabin details, and chase-only emergency lights.
+- Kept prior world, railway, save schema, missions, mobile controls and original assets. No external libraries.
+- Revised README latest release and kept v2.9 nested under the single history dropdown.

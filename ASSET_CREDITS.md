@@ -19,3 +19,7 @@ from a commercial game or represented by unavailable asset files.
 No CC0/CC-BY assets were downloaded in this release. There are no runtime CDN or
 asset-service dependencies. This credits file records provenance; it does not
 assign a new open-source license to the user's project.
+
+v3.0: roadside cones, crates, bins, vehicle trim and tyre marks are original
+procedural geometry in action.js. Tyre scrub is generated from filtered noise
+through the existing Web Audio mixer; there are no external recordings.

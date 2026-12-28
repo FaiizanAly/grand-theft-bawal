@@ -192,3 +192,26 @@ Results: all three mock configurations passed; sampled snowfall particle counts 
 - Observed desktop warmed **CPU-only mocked** frame times: 175, 75, 81, 83, 65, 73 ms, which include simulation and mesh construction but not actual browser GPU rendering. These are not player-device FPS measurements.
 - Real interactive browser screenshot, hardware FPS, and subjective visual/audio validation remain unavailable because the workspace's Chromium executable is missing. No 30/60 FPS promise is made. Verify on Iris Xe and mobile, and use Very Low/Low if required.
 - Known limits: generated asset meshes and procedural articulated poses, not complete skeletal humanoid rigs or photorealistic asset packs. Rail shuttle follows the original short straight track, not a citywide route. Sign names, existing gameplay, original maps and save format retained.
+
+## v3.0 Beta — Action & Immersion
+
+### Implementation and coverage
+- Continued from the complete v2.9 archive without changing the save key/schema, mission paths, traffic rules, railway timetable, material atlases or Hindi voice recordings.
+- Added action.js, integrated in index.html before game.js. Dynamic props use the existing blockIndex; an impact unregisters precisely that prop. No static building, pole or signal mesh is removed. Props are session-local and can restore when the player is distant and their original site is clear.
+- Driving slip is an arcade approximation, not a full tire-force, traction-control or rigid-body model. Marks are short ground-conforming strips capped at 720 desktop/240 mobile and aged out at 42 active seconds. Weather particles retain their existing cap (200/80).
+- The police car uses graph waypoints, traffic spacing, existing collision checks and reverse recovery. Civilian signal and lane rules are unchanged. Police coordination, roadblocks, additional responding units, destruction of existing static geometry and persistent street destruction are not implemented.
+- Near/far vehicle meshes are cached; the measured example is an Executive sedan: 1,928 near triangles and 1,104 far triangles including glass and wheels (42.7% lower). This is a mesh-count comparison, not a GPU frame-rate measurement.
+- Distance-driven gait and cabin details are procedural; they are not full skeletal rigs. No separate free-roam vehicle-selection screen, manual weather/time menu, new scenic waterfall, full city tour mode or full vehicle-body redesign is included. Existing environment, camera, lighting, rendering and weather systems from earlier releases remain.
+
+### Automated checks
+- All JavaScript source parses with Node; nine existing GLSL programs compiled and linked on Mesa EGL OpenGL ES 2.
+- Full existing smoke test plus new checks: 117 registered props, exact removal from the collision list and spatial index, 10% collision speed loss, upward launch, rear-wheel track geometry and expiry, slip thresholds, arbitrary-start road routing, distance gait, audio mixer routing/mute and near/far triangle counts.
+- Same static world mesh as v2.9: 506 chunks, about 58 MiB packed CPU triangles, 100,562 static triangles submitted at the desktop spawn and 72,268 at the mobile spawn in the mock. Warm mock desktop frame CPU samples were 153, 31, 39, 43, 41, 40 ms in one run; these are variable Node VM/mock-GL execution times, not measured browser FPS. Dynamic prop/vehicle triangles are not included in the static counters.
+- Browser executable unavailable here; no full browser screenshots or real desktop/mobile GPU measurements. Confirm the real input response and audible sound on your devices.
+
+### Manual smoke checklist
+1. At Senthal, drive the starter sports car. Test straight braking vs steering with handbrake, wet/dry roads, wheel rotation and fading skid marks.
+2. Drive into a spawned small cone, crate or bin. Confirm it tumbles and no longer blocks the car; a nearby permanent wall should still block the car.
+3. Trigger the existing fictional wanted system; check the pursuit car follows roads, attempts recovery around traffic, flashes lights, and can still start the existing stop dialogue.
+4. Compare near and distant vehicles, listen to tyre sounds while turning, and verify sound stops immediately when muted or paused.
+5. Load an older save, inspect the showroom sign, complete a job, refuel, test Hindi replies, mobile controls, weather, and rail crossing. Measure actual FPS on the target Iris Xe laptop and mobile.
