@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/readme-badges.svg" alt="v3.5 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
+<img src="assets/readme-badges.svg" alt="v3.6 Beta | Browser game | Free to play | Mobile + PC | Made in India" width="622">
 
 **No download. No login. Just open the game and enjoy the bawal.**
 
@@ -20,7 +20,23 @@
 
 GTB is an original, free-to-play 3D open-world browser game inspired by everyday life in India. Explore the fictional Senthal and Bawal Nagar, drive through crowded streets, meet funny locals and earn in-game rupees. Every session can bring different surprises!
 
-## ✨ What's new in v3.5 Beta? — Performance & Polish
+## ✨ What's new in v3.6 Beta? — Realistic Vehicles & Flyovers
+
+- 🚗 **Curved vehicles:** original rounded cross-section bodywork for hatchbacks, sedans, SUVs, sports cars and police cars; more rounded scooter, motorcycle and tuk-tuk panels.
+- 🚛 **Long-nose trucks and buses:** prominent bonnets, tall cabs, grilles, mirrors, shaped bumpers, wheel arches and animated wheels.
+- 🛣️ **Three drivable flyovers:** Sunehri City Flyover, Gulmohar Bypass and Kisan Mandi Rail Overbridge, with ramps, concrete barriers, lane markings, pillars, streetlights and signs.
+- 🚦 **Layer-aware traffic:** NPC drivers can cross elevated roads while ground traffic passes underneath. Collision checks, vehicle entry/exit, camera height, suspension, lights and shadows account for the deck.
+- 🗺️ **Navigation:** flyovers are shown on the map; elevated road routes connect through their ramp endpoints, including police route planning.
+- 💾 **Progress:** optional deck identity is saved for the player, starter and current vehicle; older saves still load.
+- ⚡ **Performance:** lower-detail curved geometry at distance and on mobile, using the existing cached WebGL 1 pipeline. No new external assets or runtime dependencies.
+
+See [testing and known limitations](TESTING.md). The live link may still serve an earlier version until this release is deployed.
+
+<details>
+<summary>📜 Previous versions — expand version history</summary>
+
+<details>
+<summary>⚡ v3.5 Beta — Performance & Polish (combined v3.1–v3.5)</summary>
 
 **Combined update: all improvements from v3.1 Beta through v3.5 Beta.** No intermediate release is required.
 
@@ -73,8 +89,7 @@ GTB is an original, free-to-play 3D open-world browser game inspired by everyday
 - 📊 **Optional debug diagnostics:** see candidate chunk counts, entity GPU mesh estimates, world mesh memory, adaptive render scale and FPS using F2.
 - 🧪 **Tested release:** 150 exact-match world queries, all three simulated device profiles and all nine shader programs passed. Real Iris Xe/mobile FPS and visual/audio quality still require on-device testing.
 
-<details>
-<summary>📜 Previous versions — expand version history</summary>
+</details>
 
 <details>
 <summary>🎥 v3.4 Beta — Scenic Drive</summary>

@@ -269,3 +269,35 @@ Results: all three mock configurations passed; sampled snowfall particle counts 
 4. Try the new weather/time, GPS tour and paint controls; save/reload both on foot and driving a purchased car.
 5. Verify portrait rotation prompts, landscape touch inputs, Hindi speech overlap/distance, and graphics modes under a real device's load. Use Auto/Medium and a 30 FPS cap if necessary.
 6. Verify the current menu shows V3.5 BETA · PERFORMANCE & POLISH and README shows the entire combined update.
+
+## v3.6 Beta — Realistic Vehicles & Flyovers
+
+### Automated checks
+- Three full Node VM regression profiles: desktop with extensions, simulated mobile, and desktop without derivative/instancing extensions. Includes earlier missions, traffic signals, energy, dialogue/mixer, character movement, graphics fallbacks, police, navigation, shop payments, ownership and save recovery tests.
+- Per profile: 3,320 half-metre movement samples across all three bridges in both directions (six full traversals), continuous ramp heights, barrier rejection, prevention of midspan layer switching, stacked vehicle collision separation, camera slab query, elevated-to-ground navigation and police path planning, a complete simulated NPC truck traversal and elevated starter/active vehicle save restoration. The three profiles together execute 9,960 ramp samples.
+- Existing tests generate finite geometry for eight vehicle types, confirm wheel geometry and compare near/far detail tiers. All nine material/sky/post/rendering shader programs compile and link using a real Mesa EGL GLES2 context. This is a shader check, not an interactive browser rendering test.
+
+### Before and after (representative mock runs)
+| Metric | v3.5 | v3.6 |
+|---|---:|---:|
+| Static chunks | 506 | 506 |
+| Packed static CPU mesh, rounded | 58 MiB | 59 MiB (desktop) |
+| Initial visible static triangles, desktop | 100,562 | 100,562 |
+| Initial visible static triangles, mobile | 72,268 | 72,268 |
+| Representative near car geometry, desktop | 3,504 | 3,856 |
+| Representative near car geometry, mobile | 3,184 | 3,360 |
+| Far car geometry | 1,104 | 1,104 |
+| Desktop warmed mock CPU samples, ms | 89, 21, 18, 27, 16, 14 | 145, 22, 29, 21, 22, 14 |
+
+Mock CPU timings are variable and include JS/game work, not GPU draws. Static triangle counts describe the original spawn area, not the additional bridge geometry visible near each bridge. No actual FPS or device performance guarantee is made.
+
+### Files changed
+- New: curved-vehicles.js (rounded ring loft and heavy vehicle geometry); flyovers.js (three layered road surfaces and traffic).
+- Modified: game.js, vehicles.js, world-upgrade.js, characters.js, police.js, realism.js, action.js, index.html, release.js, assets/readme-badges.svg, tools/smoke-test.cjs, README.md, CHANGELOG.md, TESTING.md, ASSET_CREDITS.md.
+- Removed project files: none. The obsolete profilePrism and beveledBody helpers have been replaced by curvedLoft. Existing runtime assets remain referenced.
+
+### Known limitations and actual on-device checks still needed
+- The curved panels are stylized original geometry, not photoreal CAD models. Existing face-derived shading, approximate collision envelopes, opaque heavy-vehicle glazing and older lightweight trim/interior details remain; no full mesh-normal overhaul or realistic deformation physics.
+- Three straight, two-lane flyovers reuse the existing map. Their compressed ramps, especially the railway approach, are steeper than ideal real-world engineering. This is not a generalized multilevel interchange system. Ground crossing and deck navigation are separate, but intersection turning, pedestrian interactions, police behavior and traffic recovery are still arcade approximations. Only current/starter vehicle and player deck identity are persisted, not the entire NPC traffic state.
+- No executable interactive Chromium installation was available here. Real screenshots, visual verification, traffic behavior during long sessions, touch controls, audio quality, browser console, and Iris Xe/Android/iOS FPS still require actual device testing. Use Auto or Medium with 30 FPS cap if High is too demanding.
+- Export a save before replacing the previous release. Open index.html, test at each flyover (both directions, walk/drive, cars above and below, entering/exiting, police chase, save/reload), then check all vehicle types, Hindi dialogue, missions, shops and fuel/charge. Confirm v3.6 on home screen.

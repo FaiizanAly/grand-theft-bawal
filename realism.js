@@ -75,7 +75,7 @@ function realismRailState(time=clock){let t=((time%70)+70)%70,curve=u=>u*u*(3-2*
 let realismTrainMeshes=null,realismRailWheel=null;
 function railwayVehicleMesh(kind){let a=[],engine=kind===0,freight=kind===2,paint=engine?'#3e737d':freight?'#967455':'#bca45c';
  // Locomotive and original passenger/freight body profiles, bevelled roof and cab nose.
- beveledBody(a,[[-6.1,.46,2.42,1.18],[-5.8,.40,2.94,1.31],[5.4,.40,2.94,1.31],[6,.53,2.55,1.20]],paint);
+ curvedLoft(a,[[-6.1,.46,2.42,1.18],[-5.8,.40,2.94,1.31],[5.4,.40,2.94,1.31],[6,.53,2.55,1.20]],paint);
  box(a,0,.36,0,2.12,.28,11.7,'#373e40');box(a,0,2.89,0,2.48,.17,11,'#777c78');box(a,0,2.95,0,1.62,.13,10.5,'#919994');
  for(let side of [-1,1]){box(a,side*1.29,1.13,0,.06,.18,11.4,engine?'#e4cd82':'#745543');if(freight){for(let j=-5;j<=5;j++)box(a,side*1.31,1.96,j,.09,1.55,.10,'#6f614f')}else{for(let j=-4.8;j<=4.9;j+=1.6){let z=j;box(a,side*1.30,2.02,z,.07,.68,1.12,'#c6c4b3');box(a,side*1.35,2.02,z,.045,.55,.98,'#395560');box(a,side*1.38,2.02,z,.025,.038,.98,'#9da6a0');if(!engine)box(a,side*1.39,2.02,z,.02,.53,.05,'#9da6a0')}box(a,side*1.31,1.5,-5.2,.07,1.9,.82,'#87958e');box(a,side*1.36,1.69,-4.86,.035,.17,.06,'#2f3c3e')}for(let z of [-4.15,4.15])box(a,side*.81,.41,z,.42,.42,1.8,'#454c49')}
  for(let z of [-6.17,6.05]){box(a,0,.5,z,1.32,.18,.22,'#343a39');box(a,0,.50,z+Math.sign(z)*.25,.21,.15,.37,'#4a504e');if(engine){for(let side of [-1,1]){box(a,side*.48,2.17,z, .72,.65,.065,'#314b58');box(a,side*.74,1.18,z,.24,.18,.065,'#e4d9a3')}}}
@@ -96,7 +96,7 @@ function drawRealismRailway(a,lamps){
  }
 }
 // Find the closest safe point along the camera ray (including its height), not just its endpoint.
-function cameraObstruction(origin,desired){let d=desired.map((v,i)=>v-origin[i]),length=Math.hypot(...d),steps=Math.max(1,Math.ceil(length/.33));for(let i=1;i<=steps;i++){let t=i/steps,p=origin.map((v,k)=>v+d[k]*t);if(p[1]<surfaceHeight(p[0],p[2])+.26||nearbyBlocks(p[0],p[2]).some(o=>p[1]<(o.h||3)+.20&&Math.abs(p[0]-o.x)<o.w/2+.16&&Math.abs(p[2]-o.z)<o.d/2+.16)){let safeT=Math.max(.12,(i-1)/steps);return origin.map((v,k)=>v+d[k]*safeT)}}return desired}
+function cameraObstruction(origin,desired){let d=desired.map((v,i)=>v-origin[i]),length=Math.hypot(...d),steps=Math.max(1,Math.ceil(length/.33));for(let i=1;i<=steps;i++){let t=i/steps,p=origin.map((v,k)=>v+d[k]*t);if(flyoverCameraHit(p[0],p[1],p[2])||p[1]<surfaceHeight(p[0],p[2])+.26||nearbyBlocks(p[0],p[2]).some(o=>p[1]<(o.h||3)+.20&&Math.abs(p[0]-o.x)<o.w/2+.16&&Math.abs(p[2]-o.z)<o.d/2+.16)){let safeT=Math.max(.12,(i-1)/steps);return origin.map((v,k)=>v+d[k]*safeT)}}return desired}
 
 function streetDetailVisible(ch,x,z){if(!ch.detail)return true;let d=Math.hypot(Math.max(0,ch.bounds.min[0]-x,x-ch.bounds.max[0]),Math.max(0,ch.bounds.min[2]-z,z-ch.bounds.max[2]));return d<(graphics.texture===0?27:mobileMode?50:85)*(.8+.2*adaptiveScale)}
 function railTrainOccupied(x,z,time=clock){if(Math.abs(z-340)>=1.6)return false;let r=realismRailState(time);return x>=r.x-31.6&&x<=r.x+6.2}

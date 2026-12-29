@@ -13,8 +13,8 @@ function actionGrip(c,turn,handbrake,wet){
 }
 function actionRearPoints(c,x,z){
  let w=isBike(c)?0:c.type==='Tuk-tuk'?.65:c.type==='Car'?.87:1.0;
- let rear=isBike(c)?-.80:c.type==='Car'?-1.18:c.type==='Tuk-tuk'?-.90:-1.55;
- return (w?[-w,w]:[0]).map(side=>({x:x+side*Math.cos(c.a)+rear*Math.sin(c.a),z:z-side*Math.sin(c.a)+rear*Math.cos(c.a)}));
+ let rear=isBike(c)?-.80:c.type==='Car'?-1.18:c.type==='Tuk-tuk'?-.90:-1.88;
+ return (w?[-w,w]:[0]).map(side=>({x:x+side*Math.cos(c.a)+rear*Math.sin(c.a),z:z-side*Math.sin(c.a)+rear*Math.cos(c.a),surfaceId:c.surfaceId}));
 }
 function actionRoadAt(x,z){
  // Use the authored network widths, not the whole ground plane.
@@ -31,12 +31,12 @@ function actionTrack(c,oldX,oldZ,drift){
  for(let i=0;i<now.length;i++){let a=prev[i],b=now[i],len=Math.hypot(b.x-a.x,b.z-a.z);if(len>2.5||!actionRoadAt(b.x,b.z)||!actionRoadAt(a.x,a.z))continue;
   if(actionMarks.length>=(mobileMode?240:720))actionMarks.shift();
   actionMarks.push({a,b,width:isBike(c)?.12:.19,at:clock,strength:drift});
-  if(graphics.weather>0&&particles.length<(mobileMode?70:180)&&Math.random()<drift*.8){spawnParticle(rainIntensity>.3?4:2,b.x,surfaceHeight(b.x,b.z)+.14,b.z);let p=particles[particles.length-1];if(p){p.life=.50+drift*.55;p.size=.23+drift*.18;p.vy=.48;p.vx=-Math.sin(c.a)*.65;p.vz=-Math.cos(c.a)*.65}}
+  if(graphics.weather>0&&particles.length<(mobileMode?70:180)&&Math.random()<drift*.8){spawnParticle(rainIntensity>.3?4:2,b.x,entityY(b)+.14,b.z);let p=particles[particles.length-1];if(p){p.life=.50+drift*.55;p.size=.23+drift*.18;p.vy=.48;p.vx=-Math.sin(c.a)*.65;p.vz=-Math.cos(c.a)*.65}}
  }
 }
 function actionSkidMesh(a){
  while(actionMarks.length&&clock-actionMarks[0].at>42)actionMarks.shift();
- for(let m of actionMarks){if(Math.hypot(m.b.x-player.x,m.b.z-player.z)>(mobileMode?38:65))continue;let d=Math.hypot(m.b.x-m.a.x,m.b.z-m.a.z);if(d<.01)continue;let dx=(m.b.z-m.a.z)/d*m.width/2,dz=(m.a.x-m.b.x)/d*m.width/2,at=(p,s)=>[p.x+dx*s,surfaceHeight(p.x+dx*s,p.z+dz*s)+.094,p.z+dz*s],fade=clamp((clock-m.at)/42,0,1),v=.115+fade*.13+(1-m.strength)*.05,col=[v,v*.98,v*.94];let p=at(m.a,-1),q=at(m.a,1),r=at(m.b,1),s=at(m.b,-1);triangle(a,p,q,r,col);triangle(a,p,r,s,col)}
+ for(let m of actionMarks){if(Math.hypot(m.b.x-player.x,m.b.z-player.z)>(mobileMode?38:65))continue;let d=Math.hypot(m.b.x-m.a.x,m.b.z-m.a.z);if(d<.01)continue;let dx=(m.b.z-m.a.z)/d*m.width/2,dz=(m.a.x-m.b.x)/d*m.width/2,at=(p,s)=>[p.x+dx*s,entityY(p,p.x+dx*s,p.z+dz*s)+.094,p.z+dz*s],fade=clamp((clock-m.at)/42,0,1),v=.115+fade*.13+(1-m.strength)*.05,col=[v,v*.98,v*.94];let p=at(m.a,-1),q=at(m.a,1),r=at(m.b,1),s=at(m.b,-1);triangle(a,p,q,r,col);triangle(a,p,r,s,col)}
 }
 function actionAudioInit(){
  if(actionTyreVoice||!ac)return;
@@ -68,7 +68,7 @@ function initActionProps(){
  for(let e of senthalEdges){let a=senthalNodes[e.a],b=senthalNodes[e.b],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<15)continue;let s=e.a%2?1:-1,offset=e.w/2+.65;place((a.x+b.x)/2-dz/len*s*offset,(a.z+b.z)/2+dx/len*s*offset,e.a%5)}
 }
 function actionImpact(c,x,z){
- if(Math.abs(c.s)<4)return false;
+ if(Math.abs(c.s)<4||entityY(c)>2.5)return false;
  let hit=false;
  // Same candidate position and clearance as the existing collision system;
  // architectural solids are never removed.

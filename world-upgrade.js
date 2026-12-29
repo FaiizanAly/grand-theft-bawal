@@ -97,7 +97,7 @@ function buildFuelStation(x,z,name){if(![-6,0,6].every(dx=>[-4,0,4].every(dz=>sa
 let expansionNext=0;
 function projectRoad(r,x,z){let dx=r.x2-r.x1,dz=r.z2-r.z1,len=Math.hypot(dx,dz),t=clamp(((x-r.x1)*dx+(z-r.z1)*dz)/(len*len),0,1);return {t,len,dx:dx/len,dz:dz/len,x:r.x1+t*dx,z:r.z1+t*dz}}
 function spawnExpansionCar(){let options=expansionRoads.map(r=>({r,...projectRoad(r,player.x,player.z)})).filter(p=>Math.hypot(p.x-player.x,p.z-player.z)<90&&p.len>(p.r.scenic?4:48));if(!options.length)return;
- for(let attempt=0;attempt<10;attempt++){let p=pick(options),dir=Math.random()<.5?-1:1,t=clamp(p.t+(Math.random()<.5?-1:1)*rand(20,mobileMode?57:85)/p.len,.04,.96),x=p.r.x1+p.dx*p.len*t+p.dz*dir*2.3,z=p.r.z1+p.dz*p.len*t-p.dx*dir*2.3;if(Math.hypot(x-player.x,z-player.z)<15||!safe(x,z,1)||cars.some(c=>Math.hypot(c.x-x,c.z-z)<6))continue;
+ for(let attempt=0;attempt<10;attempt++){let p=pick(options),dir=Math.random()<.5?-1:1,t=clamp(p.t+(Math.random()<.5?-1:1)*rand(20,mobileMode?57:85)/p.len,.04,.96),x=p.r.x1+p.dx*p.len*t+p.dz*dir*2.3,z=p.r.z1+p.dz*p.len*t-p.dx*dir*2.3;if(Math.hypot(x-player.x,z-player.z)<15||bridgeAt(x,z)||!safe(x,z,1)||cars.some(c=>Math.hypot(c.x-x,c.z-z)<6))continue;
  let fancy=districtName(x,z)==='Sunehri City',type=fancy?pick(['Car','Car','Car','Car','Bus']):pick(['Car','Car','Car','Bike','Scooter','Tuk-tuk','Bus','Truck']),c=makeCar(x,z,Math.atan2(p.dx*dir,p.dz*dir),type,true);if(fancy&&type==='Car'){c.bodyStyle=Math.random()<.6?'sedan':'utility';c.model=c.bodyStyle==='sedan'?pick([2,3,4]):pick([3,4,5]);}Object.assign(c,{expansion:true,expRoad:p.r,expDir:dir,base:type==='Bus'||type==='Truck'?7:rand(6,11),s:2});return c;}}
 function spawnExpansionPerson(){let choices=expansionWalkways.filter(p=>Math.hypot(p.x-player.x,p.z-player.z)>13&&Math.hypot(p.x-player.x,p.z-player.z)<85);if(!choices.length)return;let p=pick(choices),t=rand(-7,7),x=p.x+p.dx*t,z=p.z+p.dz*t;if(!safe(x,z,.35)||people.some(o=>Math.hypot(o.x-x,o.z-z)<1.1))return;
  return townPerson(x,z,pick(['Local','Student','Office worker','Uncle']),{expansion:true,walkAnchor:p,walkOffset:t,walkDir:Math.random()<.5?-1:1,speed:rand(.6,1.15),a:Math.atan2(p.dx,p.dz)})}
@@ -116,7 +116,7 @@ function expansionTick(dt){
    for(let s of expansionShops){if(Math.hypot(s.x-player.x,s.z-player.z)<48&&!people.some(p=>p.vendor&&p.expansion&&p.vendorShop===s)){townPerson(s.x,s.z,'Dukandaar',{expansion:true,vendor:true,vendorKind:s.kind,vendorShop:s,speed:0})}}
   }
  }
- for(let c of cars){if(!c.expansion||!c.ai||c.tip||!c.expRoad)continue;if(Math.hypot(c.x-player.x,c.z-player.z)>175)continue;let r=c.expRoad,p=projectRoad(r,c.x,c.z),dir=c.expDir||1;
+ for(let c of cars){if(!c.expansion||!c.ai||c.surfaceId||c.tip||!c.expRoad)continue;if(Math.hypot(c.x-player.x,c.z-player.z)>175)continue;let r=c.expRoad,p=projectRoad(r,c.x,c.z),dir=c.expDir||1;
   if((dir>0&&(1-p.t)*p.len<18)||(dir<0&&p.t*p.len<18)){c.turnIndicator=dir;c.indicatorUntil=clock+1.4}
   if((dir>0&&p.t>.97)||(dir<0&&p.t<.03)){// continue onto a connected road if present, otherwise controlled U-turn
    let end=dir>0?{x:r.x2,z:r.z2}:{x:r.x1,z:r.z1},links=expansionRoads.filter(q=>q!==r&&(Math.hypot(q.x1-end.x,q.z1-end.z)<9||Math.hypot(q.x2-end.x,q.z2-end.z)<9));

@@ -300,3 +300,9 @@ Prototype: 3D garage, original town, market carts, traffic, pedestrian models, d
 - Reduced pause menu rendering to once per second when unchanged, with immediate re-render for settings changes; skip hidden-document rendering; matched sky FOV to all camera modes.
 - Validated local save records and imported data; best-effort previous valid save backup, fallback on invalid primary, reset both copies on confirmed new game. Existing save key and GTB-save-1 format unchanged.
 - Combined v3.1–v3.5 changes into the visible README What's New, retained nested history and synchronized home/version labels. All preceding gameplay and procedural assets included.
+
+## v3.6 Beta — Realistic Vehicles & Flyovers
+- Original procedural rounded ring lofts and rounded panels replace the earlier body primitives; distinct long-nose buses and trucks with revised dimensions.
+- Three continuous ramp/deck routes on existing arterial roads; concrete barriers, supports, markings, lighting and signs.
+- Layer-aware movement, collisions, AI deck traffic, police pathfinding, minimap, camera and vehicle suspension; optional deck identity in saves without a format change.
+- Existing cached geometry tiers, offline assets and WebGL 1 pipeline retained. See TESTING.md for validation and limitations.

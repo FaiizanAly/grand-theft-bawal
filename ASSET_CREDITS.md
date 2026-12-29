@@ -33,3 +33,5 @@ v3.3: all police response vehicles reuse original GTB models; new bollards and b
 v3.4: scenic routes and paint colours use existing procedural world and vehicle assets. No new external assets.
 
 v3.5: no new audio, models, textures, libraries or external assets. All prior procedural assets retained.
+
+v3.6: new curved vehicle geometry and flyovers are original procedural code. No external models, textures, audio, dependencies or downloads.

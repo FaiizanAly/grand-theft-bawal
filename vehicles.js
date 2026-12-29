@@ -10,8 +10,8 @@ function vehicleSpec(c){
   'Tuk-tuk':[14,1.89,.72,10,1.36,1],
   Scooter:[20,1.56,.64,13,1.6,1],
   Bike:[25,1.66,.65,16,1.75,5],
-  Bus:[17,3.10,.51,9,1.4,5],
-  Truck:[17,3.10,.53,10,1.35,5]};
+  Bus:[17,3.64,.51,9,1.4,5],
+  Truck:[17,3.64,.53,10,1.35,5]};
  let [limit,wheelbase,angle,spring,roll,gears]=data[c.type]||data.Car;
  if(s&&c.bodyStyle==='utility'){spring=11;roll=1.30}
  return {...base,limit,wheelbase,angle,spring,roll,gears}
@@ -30,7 +30,7 @@ function vehicleRoadSample(c){
 }
 function vehicleGrade(c){
  let si=Math.sin(c.a),co=Math.cos(c.a);
- return clamp((surfaceHeight(c.x+si*1.2,c.z+co*1.2)-surfaceHeight(c.x-si*1.2,c.z-co*1.2))/2.4,-.45,.45)
+ return clamp((entityY(c,c.x+si*1.2,c.z+co*1.2)-entityY(c,c.x-si*1.2,c.z-co*1.2))/2.4,-.45,.45)
 }
 // Brake before reversing; keep a scalar arcade speed but steer with a bicycle-model yaw.
 function vehicleMotionStep(c,dt,throttle,turn,handbrake,wet=0,snow=0,onRoad=true,grade=0){
@@ -70,7 +70,7 @@ function vehicleEnginePitch(c){
 // Sample the four chassis support positions. Independent tyre heights follow the ground;
 // the sprung body smoothly approaches the support plane and acceleration load transfer.
 function vehicleGroundAt(c,dx,dz){
- let co=Math.cos(c.a),si=Math.sin(c.a);return surfaceHeight(c.x+dx*co+dz*si,c.z-dx*si+dz*co)
+ let co=Math.cos(c.a),si=Math.sin(c.a);return entityY(c,c.x+dx*co+dz*si,c.z-dx*si+dz*co)
 }
 function vehicleSpring(old,velocity,target,dt,k){
  let y=Number.isFinite(old)?old:target,v=Number.isFinite(velocity)?velocity:0;
@@ -79,7 +79,7 @@ function vehicleSpring(old,velocity,target,dt,k){
 }
 function vehicleSuspension(c,dt,turn,delta,driven){
  let spec=vehicleSpec(c),half=spec.wheelbase*.5,w=isBike(c)?.18:c.type==='Tuk-tuk'?.72:c.type==='Bus'||c.type==='Truck'?1.03:.89,
- g0=surfaceHeight(c.x,c.z),fl=vehicleGroundAt(c,-w,half),fr=vehicleGroundAt(c,w,half),rl=vehicleGroundAt(c,-w,-half),rr=vehicleGroundAt(c,w,-half);
+ g0=entityY(c),fl=vehicleGroundAt(c,-w,half),fr=vehicleGroundAt(c,w,half),rl=vehicleGroundAt(c,-w,-half),rr=vehicleGroundAt(c,w,-half);
  let planePitch=-Math.atan2((fl+fr-rl-rr)*.5,half*2),planeRoll=Math.atan2((fr+rr-fl-rl)*.5,w*2),height=clamp((fl+fr+rl+rr)*.25-g0,-.24,.24);
  let accel=driven?c.longAccel||0:dt>.001?delta/dt:0,lateral=driven?(c.yawRate||0)*Math.abs(c.s):turn*Math.abs(c.s)*.85,
  pitch=planePitch-clamp(accel*.0045,-.09,.09),roll=planeRoll+clamp(lateral*.0045*spec.roll,-.13,.13);
@@ -135,5 +135,5 @@ function vehicleMount(c,x,y,z){
  let zp=z*cp+yy*sp;yy=yy*cp-z*sp;
  let xp=x*cr-yy*sr;yy=x*sr+yy*cr;
  let si=Math.sin(c.a),co=Math.cos(c.a);
- return [c.x+xp*co+zp*si,yy+.48+(c.suspensionY||0)+surfaceHeight(c.x,c.z),c.z-xp*si+zp*co]
+ return [c.x+xp*co+zp*si,yy+.48+(c.suspensionY||0)+entityY(c),c.z-xp*si+zp*co]
 }

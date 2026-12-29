@@ -2,10 +2,10 @@
    only to the existing synthetic game map. No services or new runtime dependencies. */
 const responseCars=[];
 let policeBlockade=null,policeDispatchAt=0,policeBlockAt=0,policeLastSeen=null;
-function policePath(fromX,fromZ,toX,toZ){
- const graph=getNavGraph(),start=snapNav(fromX,fromZ),goal=snapNav(toX,toZ);
+function policePath(fromX,fromZ,toX,toZ,fromLevel=null,toLevel=null){
+ const graph=getNavGraph(),start=snapNav(fromX,fromZ,fromLevel),goal=snapNav(toX,toZ,toLevel);
  if(!start||!goal)return [];
- const point=p=>({x:p.x,z:p.z});
+ const point=p=>({x:p.x,z:p.z,surfaceId:p.surfaceId||p.e?.surfaceId||null});
  if(start.e===goal.e)return [point(start),point(goal)];
  const n=graph.nodes.length,dist=new Float64Array(n).fill(Infinity),prev=new Int32Array(n).fill(-1),closed=new Uint8Array(n);
  dist[start.e.a]=start.t*start.len;dist[start.e.b]=(1-start.t)*start.len;
@@ -25,7 +25,7 @@ function policePath(fromX,fromZ,toX,toZ){
 }
 function policeResponseLimit(level,mobile=mobileMode){return level<=0?0:level===1?1:level<4||mobile?2:3}
 function policeSpawnClear(x,z,a,spacing=3.5){
- if(!safe(x,z,1.05)||sceneBlocked(x,z)||Math.abs(surfaceHeight(x,z))>.75||!actionRoadAt(x,z))return false;
+ if(!safe(x,z,1.05)||!layerPointSafe(x,z,1.05,surfaceHeight(x,z),1.8)||sceneBlocked(x,z)||Math.abs(surfaceHeight(x,z))>.75||!actionRoadAt(x,z))return false;
  let co=Math.cos(a),si=Math.sin(a);
  for(let dx of [-.93,.93])for(let dz of [-1.88,1.88]){
   let xx=x+dx*co+dz*si,zz=z-dx*si+dz*co;
@@ -46,7 +46,7 @@ function policeDispatch(){
  if(clock<policeDispatchAt||responseCars.length>=policeResponseLimit(wanted))return false;
  policeDispatchAt=clock+2.5;
  let options=[],target=policeLastSeen||player;
- for(let e of getNavGraph().edges){
+ for(let e of getNavGraph().edges){if(e.surfaceId)continue;
   let dx=e.x2-e.x1,dz=e.z2-e.z1,L=Math.hypot(dx,dz);if(L<9)continue;
   for(let t of [.28,.5,.72]){let x=e.x1+dx*t,z=e.z1+dz*t,d=Math.hypot(x-player.x,z-player.z);if(d<29||d>105)continue;
    let a=Math.atan2(dx,dz),toward=Math.atan2(target.x-x,target.z-z);
@@ -57,7 +57,7 @@ function policeDispatch(){
  options.sort((a,b)=>a.score-b.score);
  for(let p of options.slice(0,48)){
   if(!policeSpawnClear(p.x,p.z,p.a,5))continue;
-  let path=policePath(p.x,p.z,target.x,target.z);if(!path.length)continue;
+  let path=policePath(p.x,p.z,target.x,target.z,null,target.surfaceId||null);if(!path.length)continue;
   let c=policeCreate(p.x,p.z,p.a);responseCars.push(c);if(!police)police=c;
   return true
  }
@@ -77,7 +77,7 @@ function policeBlockadeTry(){
  if(wanted<3||policeBlockade||clock<policeBlockAt)return false;
  policeBlockAt=clock+8;
  let options=[];
- for(let e of getNavGraph().edges){
+ for(let e of getNavGraph().edges){if(e.surfaceId)continue;
   let dx=e.x2-e.x1,dz=e.z2-e.z1,L=Math.hypot(dx,dz);if(L<22)continue;
   let a=Math.atan2(dx,dz),co=Math.cos(a),si=Math.sin(a);
   for(let t of [.38,.62]){
@@ -99,15 +99,15 @@ function policeBlockadeTry(){
 function policeMove(c,dt,target,visible){
  let state=c.pursuit||(c.pursuit={path:[],at:-100,targetX:Infinity,targetZ:Infinity,stuck:0,reverse:0});
  let d=Math.hypot(c.x-target.x,c.z-target.z);
- if(d<2.4){c.s=0;return}
+ if(d<2.4&&layerOverlap(c,target)){c.s=0;return}
  if(clock>=state.at){
   if(!state.path.length||Math.hypot(target.x-state.targetX,target.z-state.targetZ)>6||state.stuck>.7){
-   state.path=policePath(c.x,c.z,target.x,target.z);state.targetX=target.x;state.targetZ=target.z;
+   state.path=policePath(c.x,c.z,target.x,target.z,c.surfaceId||null,target.surfaceId||null);state.targetX=target.x;state.targetZ=target.z;
   }
   state.at=clock+1.1
  }
  while(state.path.length&&Math.hypot(state.path[0].x-c.x,state.path[0].z-c.z)<3.6)state.path.shift();
- let direct=visible&&d<22&&clearSight(c.x,c.z,target.x,target.z),way=direct?target:state.path[0];
+ let direct=visible&&layerOverlap(c,target)&&d<22&&clearSight(c.x,c.z,target.x,target.z),way=direct?target:state.path[0];
  if(!way){c.s=0;return}
  let aim=Math.atan2(way.x-c.x,way.z-c.z),diff=Math.atan2(Math.sin(aim-c.a),Math.cos(aim-c.a)),reversing=state.reverse>0;
  if(reversing){state.reverse=Math.max(0,state.reverse-dt);c.a+=clamp(diff,-1.5*dt,1.5*dt)*-.7}
@@ -123,13 +123,13 @@ function policeMove(c,dt,target,visible){
 }
 function policeTick(dt){
  if(!wanted)return;
- if(!policeLastSeen)policeLastSeen={x:player.x,z:player.z};
+ if(!policeLastSeen)policeLastSeen={x:player.x,z:player.z,surfaceId:player.surfaceId||null};
  policeDispatch();
  let units=policeBlockade?[...responseCars,...policeBlockade.cars]:responseCars,visible=false,near=false,catchable=false;
  for(let c of units){
-  let d=Math.hypot(c.x-player.x,c.z-player.z),sees=d<35&&clearSight(c.x,c.z,player.x,player.z);
-  if(sees){visible=true;policeLastSeen={x:player.x,z:player.z}}
-  if(d<32)near=true;
+  let d=Math.hypot(c.x-player.x,c.z-player.z),sees=d<35&&layerOverlap(c,player)&&clearSight(c.x,c.z,player.x,player.z);
+  if(sees){visible=true;policeLastSeen={x:player.x,z:player.z,surfaceId:player.surfaceId||null}}
+  if(d<32&&layerOverlap(c,player))near=true;
   if(sees&&d<(ride?extentLength(c)+extentLength(ride)+1.4:4)&&(!ride||Math.abs(ride.s)<2))catchable=true;
  }
  let foot=people.some(p=>p.officer&&p.footChasing&&!p.impact&&Math.hypot(p.x-player.x,p.z-player.z)<20);

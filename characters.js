@@ -71,11 +71,11 @@ function rigMakeMeshes(shirt,pants,appearance,officer){
 }
 function rigDraw(a,x,z,heading,shirt,pants,appearance,officer,owner,y,strike){
  let body=rigMakeMeshes(shirt,pants,appearance,officer),phase=owner.gaitSample?.phase||0,speed=owner.gaitSample?.speed||0,
- scale=.94+(appearance%5)*.029,wide=.89+(appearance%4)*.075,co=Math.cos(heading),si=Math.sin(heading),base=surfaceHeight(x,z)+y;
+ scale=.94+(appearance%5)*.029,wide=.89+(appearance%4)*.075,co=Math.cos(heading),si=Math.sin(heading),base=entityY(owner,x,z)+y;
  let air=owner===player&&jump>0?Math.sin(Math.PI*jump/.64):0,land=owner===player?Math.max(0,1-(clock-(owner.landAt??-100))/.19):0,
  punch=strike?Math.sin(Math.PI*clamp(((owner===player?playerStrike:owner.strikeUntil)-clock)/.22,0,1))+.15:0;
  let pose=rigPose(phase,speed,[0,0],air,land,punch);
- let floor=pose.legs.map(({ankle:p})=>y>.06?0:clamp((surfaceHeight(x+p[0]*co+p[2]*si,z-p[0]*si+p[2]*co)-surfaceHeight(x,z))/scale,-.13,.13));
+ let floor=pose.legs.map(({ankle:p})=>y>.06?0:clamp((entityY(owner,x+p[0]*co+p[2]*si,z-p[0]*si+p[2]*co)-entityY(owner,x,z))/scale,-.13,.13));
  pose=rigPose(phase,speed,floor,air,land,punch);
  const worldPoint=p=>[x+p[0]*wide*co+p[2]*si,base+p[1]*scale,z-p[0]*wide*si+p[2]*co];
  function emit(mesh,origin,u=[1,0,0],v=[0,1,0],w=[0,0,1],length=1,tracked=false){
@@ -101,13 +101,13 @@ function rigEligible(owner,x,z,y,fall,flat,seated,strike){
 // Permit movement out of an existing overlap (for example after vehicle exit).
 function rigVehiclePenetration(c,x,z,r=.27){
  let co=Math.cos(c.a),si=Math.sin(c.a),dx=x-c.x,dz=z-c.z,
- w=c.type==='Bus'||c.type==='Truck'?1.08:c.type==='Car'?.93:c.type==='Tuk-tuk'?.80:.34,
+ w=vehicleBounds36(c).w,
  l=extentLength(c),localX=dx*co-dz*si,localZ=dx*si+dz*co;
  return Math.max(0,Math.min(w+r-Math.abs(localX),l+r-Math.abs(localZ)))
 }
-function rigCanStep(ox,oz,x,z,r=.27){
+function rigCanStep(ox,oz,x,z,r=.27,owner=null){
  for(let c of nearbyCars(x,z,4)){
-  if(c.tip)continue;
+  if(c.tip||owner&&!layerOverlap(owner,c,x,z)||!owner&&entityY(c)>2.5)continue;
   let penetration=rigVehiclePenetration(c,x,z,r);
   if(penetration>0&&penetration>=rigVehiclePenetration(c,ox,oz,r)-.0001)return false;
  }

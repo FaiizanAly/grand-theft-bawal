@@ -7,7 +7,7 @@ function run(mobile,derivatives=true){
  function el(k){if(!elements.has(k)){let ev={};elements.set(k,{id:k,style:{},classList:{add(){},remove(){},toggle(){}},firstChild:{textContent:''},value:k==='quality'?'1.2':k==='fpsLimit'?'30':'',hidden:false,width:900,height:600,clientWidth:900,clientHeight:600,getContext:t=>t==='webgl'?gl:ctx,addEventListener:(t,f)=>(ev[t]??=[]).push(f),emit:(t,e)=>{for(let f of ev[t]||[])f(e)},appendChild(){},replaceChildren(){},setAttribute(){},removeAttribute(){},focus(){},click(){},getBoundingClientRect:()=>({left:0,top:0,width:900,height:600}),querySelector:()=>el('child')})}return elements.get(k);}
  const doc={getElementById:el,createElement:()=>el('e'+id++),body:el('body'),documentElement:el('html'),addEventListener(){},exitPointerLock(){}};
  let context={console,document:doc,navigator:{userAgent:mobile?'Android Mobile':'Desktop',maxTouchPoints:mobile?5:0},innerWidth:900,innerHeight:500,devicePixelRatio:mobile?2:1,window:{addEventListener(){},matchMedia:()=>({matches:mobile})},localStorage:{getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v)},requestAnimationFrame(){},setTimeout(){},clearTimeout(){},performance:{now:()=>0},Image:class{constructor(){this.width=2048}set src(s){this.onload?.()}},Audio:class{play(){return Promise.resolve()}pause(){}},assert,Math,Date,derivatives,atob:s=>Buffer.from(s,'base64').toString('binary')};
- vm.createContext(context);vm.runInContext(['release.js','assets/materials.js','assets/voices.js','realism.js','world-upgrade.js','environment.js','mela.js','action.js','characters.js','vehicles.js','police.js','touring.js','performance.js','game.js'].map(n=>fs.readFileSync(require('path').join(__dirname,'..',n),'utf8')).join('\n'),context,{timeout:20000});
+ vm.createContext(context);vm.runInContext(['release.js','assets/materials.js','assets/voices.js','realism.js','world-upgrade.js','environment.js','mela.js','action.js','characters.js','vehicles.js','police.js','touring.js','performance.js','curved-vehicles.js','flyovers.js','game.js'].map(n=>fs.readFileSync(require('path').join(__dirname,'..',n),'utf8')).join('\n'),context,{timeout:20000});
  vm.runInContext(`
  assert(scenicSamples.length>60&&scenicSegments.length===scenicSamples.length-1);assert(countryGrid.h.every(Number.isFinite));assert(countryPerlin(1.2,2.4)===countryPerlin(1.2,2.4));assert(Math.abs(countryPerlin(1.0001,2.4)-countryPerlin(.9999,2.4))<.002);assert(countryPlants.length>100);for(let i=0;i<countryPlants.length;i++){let p=countryPlants[i];assert(countryRoadDistance(p.x,p.z).d>=12);for(let j=0;j<i;j++)assert(Math.hypot(p.x-countryPlants[j].x,p.z-countryPlants[j].z)>=7.2-1e-8)}for(let i=1;i<scenicSamples.length;i++){let a=scenicSamples[i-1],b=scenicSamples[i];assert(Math.abs(b.y-a.y)<3);assert(Math.abs(surfaceHeight(b.x,b.z)-b.y)<.3)}let knee=ikKnee([0,.76,0],[0,.13,.1],.36,.34);assert(Math.abs(Math.hypot(knee[0],knee[1]-.76,knee[2])-.36)<.001);assert(Math.abs(Math.hypot(knee[0],knee[1]-.13,knee[2]-.1)-.34)<.001);let drv1=carDriverPose({...starterCar,visualSteer:-1}),drv2=carDriverPose({...starterCar,visualSteer:1});assert(drv1.length>0&&drv1.every(Number.isFinite)&&drv2.every(Number.isFinite)&&drv1!==drv2);console.log('terrain and spline checks',countryGrid.h.length,'height samples',scenicSegments.length,'segments',countryPlants.length,'Poisson objects');
  let feSign=signs.find(s=>s.lines[0]==='FAIZAN ENTERPRISES'&&s.w>=15&&s.lines.length===2);assert(feSign);let [fw,fh]=signRasterSize(feSign,12);assert.equal(fw,2048);assert.equal(fh,256);assert(signRasterSize(feSign,100)[0]===512);assert(signViewRange(feSign)>(mobileMode?72:105));let fontCtx={font:'',measureText(text){return {width:text.length*parseFloat(this.font.split(' ')[1])*.6}}};signTextFont(fontCtx,'FAIZAN ENTERPRISES',190,75,800);assert(fontCtx.measureText('FAIZAN ENTERPRISES').width<=190);let beforeSignBytes=signGpuBytes,tex=signTexture(feSign,12);assert(feSign.t===tex&&feSign.texW===2048&&feSign.texH===256);assert(signGpuBytes>beforeSignBytes);assert(signTexture(feSign,95)===tex);dropSignTexture(feSign);assert.equal(signGpuBytes,beforeSignBytes);assert(!feSign.t);console.log('HD signboards',signs.length,'boards; Faizan texture',fw+'x'+fh,'natural layout, distance LOD, cache release passed');
@@ -95,7 +95,7 @@ function run(mobile,derivatives=true){
  assert(actionTyreVoice&&actionTyreVoice.g.target===masterOutput);ride=starterCar;actionSlip=.8;actionAudioTick();assert(actionTyreVoice.g.gain.value>0);actionSilence();assert.equal(actionTyreVoice.g.gain.value,0);ride=null;
  let oldQuality=quality;setGraphicsPreset('high');let nearCar={type:'Car',bodyStyle:'sedan',model:0,color:'#123abc',condition:100,x:player.x,z:player.z,a:0,s:0};let nearGeo=[],nearGlass=[];carMesh(nearGeo,nearCar,nearGlass);let farGeo=[],farGlass=[];nearCar.x+=80;carMesh(farGeo,nearCar,farGlass);assert(nearGeo.length>farGeo.length&&quality===graphics.q);console.log('v3.0 prop count',actionProps.length,'near/far vehicle triangles',nearGeo.length/18+nearGlass.length/18,farGeo.length/18+farGlass.length/18,'skid, gait, pursuit route and audio checks passed');
  // v3.1 release label, articulated joints and movement collision checks.
- assert(GTB_RELEASE.version==='3.5'&&$('gameVersion').textContent==='V3.5 BETA · PERFORMANCE & POLISH');
+ assert(GTB_RELEASE.version==='3.6'&&$('gameVersion').textContent==='V3.6 BETA · REALISTIC VEHICLES & FLYOVERS UPDATE');
  for(let speed of [0,2,4,7])for(let i=0;i<24;i++){
   let r=rigPose(i*PI/12,speed,[0,.035]);
   for(let l of r.legs){assert(l.ankle.every(Number.isFinite));assert(Math.abs(Math.hypot(...l.knee.map((v,k)=>v-l.hip[k]))-.375)<.002);assert(Math.abs(Math.hypot(...l.ankle.map((v,k)=>v-l.knee[k]))-.365)<.002)}
@@ -178,6 +178,37 @@ function run(mobile,derivatives=true){
  assert(!applySave({format:'GTB-save-1',money:42}));let primary=JSON.parse(JSON.stringify(gameSnapshot()));assert(persist(true));money=primary.money+77;assert(persist());localStorage.setItem(saveKey,'invalid json');assert(restore()&&saveRecovery==='backup'&&money===primary.money);assert(persist(true));
  menuFrameKey='';assert(shouldRenderMenu(120000));assert(!shouldRenderMenu(120100));assert(shouldRenderMenu(121000));let savedHour=gameHour;gameHour=1.3;assert(shouldRenderMenu(121001));gameHour=savedHour;
  console.log('v3.5 spatial checks',spatialTests,'equivalent queries, average scanned',Math.round(scans/fullScans*100)+'%', 'spawn candidates',localStats.candidates+'/'+localStats.total,'GPU eviction, LRU, backup recovery, idle render checks passed');
+ // v3.6: cross every deck in both directions; prove separation and persistence.
+ let bridgeChecks=0;
+ for(let f of flyovers){
+  for(let dir of [-1,1]){
+   let v={type:'Truck',x:f.x+dir*2.3,z:dir>0?f.start-.5:f.end+.5,a:dir>0?0:PI,surfaceId:null};
+   let end=dir>0?f.end+.5:f.start-.5,prior=entityY(v);
+   for(let i=0;i<2000;i++) { // use fixed half-metre samples
+    let next=v.z+dir*.5;if((next-end)*dir>.01)break;
+    assert(layeredVehicleMove(v,v.x,next),'deck traversal '+f.id+' '+next);
+    let lev=nextRoadLevel(v,v.x,next);assert(Math.abs(lev.y-prior)<.12);prior=lev.y;commitLevel(v,v.x,next);v.z=next;bridgeChecks++;
+   }
+   assert(!v.surfaceId);
+  }
+  let z=(f.up+f.down)/2,upper={type:'Truck',x:f.x+2.3,z,a:0,surfaceId:f.id},lower={...upper,surfaceId:null};
+  assert(!layerOverlap(upper,lower)&&entityY(upper)>5&&entityY(lower)<1);
+  assert(!nextRoadLevel(upper,f.x+flyHalf,z,1.26));assert(!nextRoadLevel(lower,lower.x,z).id);assert(flyoverCameraHit(f.x,bridgeHeight(f,z),z));
+  let deckRoute=routeToPin(f.x+20,z,upper.x,z,f.id);assert(deckRoute.length>2&&deckRoute.some(p=>!p.surfaceId&&Math.abs(p.x-f.x)<.2&&(Math.abs(p.z-f.start)<.2||Math.abs(p.z-f.end)<.2)),'ramp route '+f.id);
+  let path=policePath(upper.x,z,f.x+20,z,f.id);assert(path.length>2&&path.some(p=>!p.surfaceId));
+ }
+ let bridgeOld=JSON.parse(JSON.stringify(gameSnapshot())),f=flyovers[0];ride=starterCar;Object.assign(ride,{x:f.x+2.3,z:0,surfaceId:f.id});Object.assign(player,{x:ride.x,z:ride.z,surfaceId:f.id});
+ let bridgeSave=JSON.parse(JSON.stringify(gameSnapshot()));assert(applySave(bridgeSave)&&ride===starterCar&&ride.surfaceId===f.id&&player.surfaceId===f.id&&entityY(ride)===f.h);assert(applySave(bridgeOld));
+ // A real elevated AI update, not just a height function test.
+ let oldCars36=cars.splice(0),oldPlayer36={...player};player.x=f.x;player.z=0;bridgeTrafficNext=clock+999;
+ let sim=makeCar(f.x+2.3,f.start+.5,0,'Truck',true);Object.assign(sim,{surfaceId:f.id,flyDir:1,expansion:true,base:9,s:5});
+ let bottom=makeCar(f.x+2.3,0,PI/2,'Truck',false);
+ let top=makeCar(f.x+2.3,0,0,'Truck',false);top.surfaceId=f.id;assert(collisionCar(top,top.x,top.z)===null);assert(collisionCar(bottom,bottom.x,bottom.z)===null);cars.splice(cars.indexOf(top),1);invalidateCarGrid();
+ for(let i=0;i<1200&&sim.surfaceId;i++){flyoverTraffic(.033);invalidateCarGrid()}
+ assert(!sim.surfaceId&&sim.z>f.end,'AI did not traverse deck');
+ cars.splice(0);cars.push(...oldCars36);Object.assign(player,oldPlayer36);invalidateCarGrid();
+ console.log('v3.6 flyover checks:',bridgeChecks,'movement samples, six traversals, layer separation, barriers, ramp routes, stacked collision, AI traversal and elevated save passed');
+
  `,context,{timeout:30000});
  if(!mobile&&derivatives&&process.env.GTB_SHADER_DUMP)fs.writeFileSync(process.env.GTB_SHADER_DUMP,JSON.stringify(programs.map(p=>p.shaders.map(s=>({type:s.t,source:s.s})))));
 }
